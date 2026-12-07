@@ -87,7 +87,6 @@
         <img id="bg-custom-img" src="" alt="Custom Background" style="transform: translate(0%, 0%) scale(1); transform-origin: center center;" class="hidden w-full h-full object-cover object-center transition-opacity duration-700 will-change-transform">
         <img id="bg-slideshow-img-next" src="" alt="Slideshow Next" style="transform: translate(0%, 0%) scale(1); transform-origin: center center;" class="hidden absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-700 will-change-transform">
         <video id="bg-custom-video" src="" autoplay loop muted playsinline style="transform: translate(0%, 0%) scale(1); transform-origin: center center;" class="hidden w-full h-full object-cover object-center transition-opacity duration-500 will-change-transform"></video>
-        <iframe id="bg-gdrive-folder-frame" src="" title="Google Drive Folder Slideshow" style="transform: translate(0%, 0%) scale(1); transform-origin: center center;" class="hidden w-full h-full border-0 pointer-events-none will-change-transform"></iframe>
         <div id="bg-overlay" class="absolute inset-0 bg-slate-950/60 transition-colors duration-200"></div>
     </div>
 
@@ -954,7 +953,6 @@
         const bgCustomImg = document.getElementById('bg-custom-img');
         const bgSlideshowImgNext = document.getElementById('bg-slideshow-img-next');
         const bgCustomVideo = document.getElementById('bg-custom-video');
-        const bgGdriveFolderFrame = document.getElementById('bg-gdrive-folder-frame');
         const bgUpload = document.getElementById('bg-upload');
         const btnRemoveBg = document.getElementById('btn-remove-bg');
         const bgVideoControls = document.getElementById('bg-video-controls');
@@ -987,7 +985,6 @@
             if (bgCustomImg) bgCustomImg.style.transform = transformStr;
             if (bgSlideshowImgNext) bgSlideshowImgNext.style.transform = transformStr;
             if (bgCustomVideo) bgCustomVideo.style.transform = transformStr;
-            if (bgGdriveFolderFrame) bgGdriveFolderFrame.style.transform = transformStr;
             if (bgScaleVal) bgScaleVal.textContent = `${bgScale}%`;
             if (bgPosXVal) bgPosXVal.textContent = `${bgPosX}%`;
             if (bgPosYVal) bgPosYVal.textContent = `${bgPosY}%`;
@@ -1067,7 +1064,7 @@
             for (const regex of patterns) {
                 for (const match of html.matchAll(regex)) {
                     const candidateId = match[1];
-                    if (candidateId && candidateId !== folderId && !candidateId.startsWith('0B') === false || (candidateId && candidateId !== folderId && candidateId.length >= 25)) {
+                    if (candidateId && candidateId !== folderId && candidateId.length >= 25) {
                         idSet.add(candidateId);
                     }
                 }
@@ -1075,64 +1072,63 @@
             return Array.from(idSet);
         }
 
-        // Fetch image file IDs from a public Google Drive folder via multiple CORS-friendly endpoints
+        // Helper with fetch timeout so slow proxies never stall the slideshow loader
+        function fetchWithTimeout(url, options = {}, timeoutMs = 4500) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            return fetch(url, { ...options, signal: controller.signal })
+                .finally(() => clearTimeout(timer));
+        }
+
+        // Fetch image file IDs from a public Google Drive folder via parallel CORS proxies
         async function fetchPublicFolderFileIds(folderId) {
             const targetUrls = [
-                `https://drive.google.com/embeddedfolderview?id=${folderId}#grid`,
                 `https://drive.google.com/embeddedfolderview?id=${folderId}#list`,
+                `https://drive.google.com/embeddedfolderview?id=${folderId}#grid`,
                 `https://drive.google.com/drive/folders/${folderId}`
             ];
 
-            const fetchStrategies = [
-                (u) => fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(u)}`).then(r => r.json()).then(d => d.contents || ''),
-                (u) => fetch(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}`).then(r => r.text()),
-                (u) => fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`).then(r => r.text()),
-                (u) => fetch(`https://corsproxy.io/?${encodeURIComponent(u)}`).then(r => r.text()),
-                (u) => fetch(`https://thingproxy.freeboard.io/fetch/${u}`).then(r => r.text())
+            const proxyBuilders = [
+                (u) => fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(u)}`).then(r => r.json()).then(d => d.contents || ''),
+                (u) => fetchWithTimeout(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}`).then(r => r.text()),
+                (u) => fetchWithTimeout(`https://corsproxy.io/?url=${encodeURIComponent(u)}`).then(r => r.text()),
+                (u) => fetchWithTimeout(`https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`).then(r => r.text())
             ];
 
             for (const targetUrl of targetUrls) {
-                for (const runProxy of fetchStrategies) {
-                    try {
-                        const html = await runProxy(targetUrl);
-                        if (!html || typeof html !== 'string') continue;
-                        const fileIds = extractDriveFileIdsFromHtml(html, folderId);
-                        if (fileIds.length > 0) {
-                            return fileIds.map(id => ({
-                                type: 'gdrive-file',
-                                candidates: buildGoogleDriveCandidates(id)
-                            }));
-                        }
-                    } catch (err) {
-                        // Continue to next fallback proxy
+                const tasks = proxyBuilders.map(fn =>
+                    fn(targetUrl).then(html => {
+                        if (!html || typeof html !== 'string') throw new Error('Empty');
+                        const ids = extractDriveFileIdsFromHtml(html, folderId);
+                        if (!ids.length) throw new Error('No IDs');
+                        return ids;
+                    })
+                );
+
+                try {
+                    const fastestIds = await Promise.any(tasks);
+                    if (fastestIds && fastestIds.length > 0) {
+                        return fastestIds.map(id => ({
+                            type: 'gdrive-file',
+                            candidates: buildGoogleDriveCandidates(id)
+                        }));
                     }
+                } catch (err) {
+                    // Try next targetUrl format
                 }
             }
             return [];
         }
 
-        let folderPanTimerId = null;
-
-        function stopFolderPanLoop() {
-            if (folderPanTimerId) {
-                clearInterval(folderPanTimerId);
-                folderPanTimerId = null;
-            }
-        }
         function stopSlideshow() {
             if (slideshowTimerId) {
                 clearInterval(slideshowTimerId);
                 slideshowTimerId = null;
             }
-            stopFolderPanLoop();
             slideshowUrls = [];
             currentSlideIndex = 0;
             bgSlideshowImgNext.classList.add('hidden');
             bgSlideshowImgNext.style.opacity = '0';
-            if (bgGdriveFolderFrame) {
-                bgGdriveFolderFrame.src = '';
-                bgGdriveFolderFrame.classList.add('hidden');
-            }
             gdriveStatusBar.classList.add('hidden');
             gdriveSlideCount.textContent = '0 slides';
         }
@@ -1227,13 +1223,13 @@
 
             try {
                 const resolvedItems = [];
-                let fallbackFolderId = null;
+                let hadFolderLink = false;
 
                 for (const token of tokens) {
                     const parsed = parseGoogleDriveEntry(token);
                     if (!parsed) continue;
                     if (parsed.type === 'folder') {
-                        fallbackFolderId = parsed.id;
+                        hadFolderLink = true;
                         const folderFiles = await fetchPublicFolderFileIds(parsed.id);
                         resolvedItems.push(...folderFiles);
                     } else {
@@ -1241,60 +1237,13 @@
                     }
                 }
 
-                // If folder proxy lookup is blocked by network/CORS, animate full-screen zoomed slides across the folder view
-                if (!resolvedItems.length && fallbackFolderId && bgGdriveFolderFrame) {
-                    stopSlideshow();
-                    if (currentBgVideoUrl) {
-                        URL.revokeObjectURL(currentBgVideoUrl);
-                        currentBgVideoUrl = null;
-                    }
-                    bgCustomVideo.pause();
-                    bgCustomVideo.src = '';
-                    bgCustomVideo.classList.add('hidden');
-                    bgVideoControls.classList.add('hidden');
-                    bgCustomImg.src = '';
-                    bgCustomImg.classList.add('hidden');
-
-                    bgGdriveFolderFrame.src = `https://drive.google.com/embeddedfolderview?id=${fallbackFolderId}#grid`;
-                    bgGdriveFolderFrame.classList.remove('hidden');
-                    bgCustomWrapper.classList.remove('hidden');
-                    btnRemoveBg.classList.remove('hidden');
-                    gdriveStatusBar.classList.remove('hidden');
-                    gdriveSlideCount.textContent = 'Folder Slideshow';
-                    gdriveStatusText.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>Playing Folder Slideshow</span>`;
-
-                    // Zoom & pan smoothly across the folder photos so it plays full-screen as an animated slideshow
-                    const panPositions = [
-                        { x: 28, y: 24, scale: 260 },
-                        { x: 0, y: 24, scale: 260 },
-                        { x: -28, y: 24, scale: 260 },
-                        { x: 28, y: -5, scale: 260 },
-                        { x: 0, y: -5, scale: 260 },
-                        { x: -28, y: -5, scale: 260 }
-                    ];
-                    let panIdx = 0;
-                    bgGdriveFolderFrame.style.transition = 'transform 1.4s ease-in-out';
-                    const applyPan = () => {
-                        const pos = panPositions[panIdx % panPositions.length];
-                        bgScale = pos.scale;
-                        bgPosX = pos.x;
-                        bgPosY = pos.y;
-                        if (bgScaleSlider) bgScaleSlider.value = Math.min(250, bgScale);
-                        if (bgPosXSlider) bgPosXSlider.value = bgPosX;
-                        if (bgPosYSlider) bgPosYSlider.value = bgPosY;
-                        updateBackgroundTransform();
-                        panIdx++;
-                    };
-                    applyPan();
-                    const intervalMs = parseInt(slideshowIntervalSelect.value, 10) || 5000;
-                    folderPanTimerId = setInterval(applyPan, intervalMs);
-                    triggerBlueConfetti(0.8);
-                    return;
-                }
-
                 if (!resolvedItems.length) {
                     gdriveStatusBar.classList.remove('hidden');
-                    gdriveStatusText.innerHTML = `<span class="text-rose-300"><i class="fa-solid fa-circle-exclamation mr-1"></i> Could not read Drive link. Set sharing to "Anyone with the link".</span>`;
+                    if (hadFolderLink) {
+                        gdriveStatusText.innerHTML = `<span class="text-amber-300"><i class="fa-solid fa-circle-info mr-1"></i> Google blocked folder listing. Open the folder, select all photos → <strong>Copy links</strong>, and paste them above (or use <strong>Select Photos</strong>).</span>`;
+                    } else {
+                        gdriveStatusText.innerHTML = `<span class="text-rose-300"><i class="fa-solid fa-circle-exclamation mr-1"></i> Could not read Drive link. Set sharing to "Anyone with the link".</span>`;
+                    }
                     return;
                 }
 
