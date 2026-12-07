@@ -122,11 +122,11 @@
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="relative z-20 flex-grow flex flex-col items-center justify-center px-4 py-6 text-center max-w-5xl mx-auto w-full">
+    <!-- Main Content (Positioned at the bottom so background photos stay clearly visible) -->
+    <main class="relative z-20 flex-grow flex flex-col items-center justify-end px-4 pt-4 pb-8 sm:pb-10 text-center max-w-5xl mx-auto w-full">
         
         <!-- Dual Logo Display Container (Supports 1 or 2 Side-by-Side Logos) -->
-        <div id="dual-logo-container" class="hidden mb-6 animate-float">
+        <div id="dual-logo-container" class="hidden mb-4 animate-float">
             <div class="inline-flex flex-wrap items-center justify-center gap-5 sm:gap-8">
                 <!-- Logo 1 Slot -->
                 <div id="logo-1-wrapper" class="hidden transition-all duration-300">
@@ -144,63 +144,60 @@
         </div>
 
         <!-- Subtitle Badge -->
-        <div id="subtitle-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs sm:text-sm font-semibold uppercase tracking-widest mb-4">
+        <div id="subtitle-badge" class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-semibold uppercase tracking-widest mb-2.5 backdrop-blur-md">
             <i class="fa-solid fa-sparkles text-cyan-300"></i>
             <span>Counting Down to Midnight</span>
         </div>
 
         <!-- Main Title -->
-        <h1 id="main-title" class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white mb-3 glow-cyan leading-tight">
+        <h1 id="main-title" class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white mb-2 glow-cyan leading-tight">
             New Year <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-400 to-blue-500">2027</span>
         </h1>
         
-        <p id="main-desc" class="text-slate-300 text-sm sm:text-base md:text-lg max-w-xl mx-auto mb-8 sm:mb-10">
+        <p id="main-desc" class="text-slate-200 text-xs sm:text-sm md:text-base max-w-xl mx-auto mb-5 sm:mb-6">
             Get ready to welcome the first dawn of 2027 on the tropical island of Gili Trawangan under shimmering ocean-blue skies and fireworks.
         </p>
 
         <!-- Countdown Cards Grid -->
-        <div id="countdown-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 w-full max-w-3xl mb-10">
+        <div id="countdown-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 w-full max-w-3xl">
             <!-- Days -->
-            <div class="glass-panel glow-box rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex flex-col items-center justify-center transform transition hover:scale-105 duration-300">
-                <span id="days" class="font-mono-num text-4xl sm:text-6xl md:text-7xl font-extrabold text-white glow-cyan">00</span>
-                <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-sky-400 mt-2">Days</span>
+            <div class="glass-panel glow-box rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 flex flex-col items-center justify-center transform transition hover:scale-105 duration-300">
+                <span id="days" class="font-mono-num text-3xl sm:text-5xl md:text-6xl font-extrabold text-white glow-cyan">00</span>
+                <span class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-sky-400 mt-1.5">Days</span>
             </div>
             <!-- Hours -->
-            <div class="glass-panel glow-box rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex flex-col items-center justify-center transform transition hover:scale-105 duration-300">
-                <span id="hours" class="font-mono-num text-4xl sm:text-6xl md:text-7xl font-extrabold text-white glow-cyan">00</span>
-                <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-sky-400 mt-2">Hours</span>
+            <div class="glass-panel glow-box rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 flex flex-col items-center justify-center transform transition hover:scale-105 duration-300">
+                <span id="hours" class="font-mono-num text-3xl sm:text-5xl md:text-6xl font-extrabold text-white glow-cyan">00</span>
+                <span class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-sky-400 mt-1.5">Hours</span>
             </div>
             <!-- Minutes -->
-            <div class="glass-panel glow-box rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex flex-col items-center justify-center transform transition hover:scale-105 duration-300">
-                <span id="minutes" class="font-mono-num text-4xl sm:text-6xl md:text-7xl font-extrabold text-white glow-cyan">00</span>
-                <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-sky-400 mt-2">Minutes</span>
+            <div class="glass-panel glow-box rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 flex flex-col items-center justify-center transform transition hover:scale-105 duration-300">
+                <span id="minutes" class="font-mono-num text-3xl sm:text-5xl md:text-6xl font-extrabold text-white glow-cyan">00</span>
+                <span class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-sky-400 mt-1.5">Minutes</span>
             </div>
             <!-- Seconds -->
-            <div class="glass-panel glow-box rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex flex-col items-center justify-center transform transition hover:scale-105 duration-300 relative overflow-hidden">
+            <div class="glass-panel glow-box rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 flex flex-col items-center justify-center transform transition hover:scale-105 duration-300 relative overflow-hidden">
                 <div class="absolute inset-0 bg-sky-500/10 animate-pulse pointer-events-none"></div>
-                <span id="seconds" class="font-mono-num text-4xl sm:text-6xl md:text-7xl font-extrabold text-cyan-300 glow-cyan">00</span>
-                <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-cyan-300 mt-2">Seconds</span>
+                <span id="seconds" class="font-mono-num text-3xl sm:text-5xl md:text-6xl font-extrabold text-cyan-300 glow-cyan">00</span>
+                <span class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-cyan-300 mt-1.5">Seconds</span>
             </div>
         </div>
 
         <!-- Celebration Banner (Shown at 2027 or Simulation Mode) -->
-        <div id="celebration-banner" class="hidden w-full max-w-3xl glass-panel glow-box rounded-3xl p-6 sm:p-10 mb-6 border-2 border-cyan-400/50 bg-gradient-to-b from-sky-900/60 to-blue-950/80 transform transition-all duration-500">
-            <div class="text-cyan-300 text-3xl sm:text-4xl mb-3">
+        <div id="celebration-banner" class="hidden w-full max-w-3xl glass-panel glow-box rounded-3xl p-5 sm:p-8 border-2 border-cyan-400/50 bg-gradient-to-b from-sky-900/60 to-blue-950/80 transform transition-all duration-500">
+            <div class="text-cyan-300 text-2xl sm:text-3xl mb-2">
                 <i class="fa-solid fa-champagne-glasses mx-2 animate-bounce"></i>
                 <i class="fa-solid fa-wand-magic-sparkles mx-2"></i>
             </div>
-            <h2 class="text-3xl sm:text-5xl font-extrabold text-white glow-cyan mb-3">
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white glow-cyan mb-2">
                 Happy New Year 2027!
             </h2>
-            <p class="text-sky-200 text-base sm:text-xl font-medium">
+            <p class="text-sky-200 text-sm sm:text-lg font-medium">
                 Gili Trawangan • Wishing you a year filled with joy, peace, and new island adventures!
             </p>
         </div>
 
     </main>
-
-    <!-- Bottom spacer to keep vertical balance -->
-    <div class="h-6 pointer-events-none"></div>
 
     <!-- Settings & Customization Modal -->
     <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
