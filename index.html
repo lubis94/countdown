@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>New Year 2027 Countdown - Gili Trawangan</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -14,16 +14,78 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
+        :root {
+            --logo1-h: 110px;
+            --logo2-h: 110px;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+        }
+
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: #020817;
             color: #f8fafc;
-            overflow-x: hidden;
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
         }
+
         .font-mono-num {
             font-family: 'JetBrains Mono', monospace;
             font-variant-numeric: tabular-nums;
         }
+
+        /* Responsive Fluid Title & Countdown Digits */
+        .hero-title-fluid {
+            font-size: clamp(2rem, 6.5vw, 4rem);
+            line-height: 1.08;
+        }
+
+        .countdown-digit-fluid {
+            font-size: clamp(1.85rem, 6vw, 3.75rem);
+            line-height: 1;
+        }
+
+        /* Responsive Logo Scaling Across Mobile, Tablet, and Desktop */
+        .responsive-logo-1 {
+            height: clamp(54px, 13vw, var(--logo1-h));
+            max-height: 18dvh;
+            width: auto;
+            max-width: min(42vw, 460px);
+        }
+
+        .responsive-logo-2 {
+            height: clamp(54px, 13vw, var(--logo2-h));
+            max-height: 18dvh;
+            width: auto;
+            max-width: min(42vw, 460px);
+        }
+
+        .single-logo-active .responsive-logo-1,
+        .single-logo-active .responsive-logo-2 {
+            max-width: min(82vw, 520px);
+        }
+
+        @media (min-width: 640px) {
+            .responsive-logo-1 {
+                height: var(--logo1-h);
+                max-height: 26dvh;
+                max-width: 44vw;
+            }
+            .responsive-logo-2 {
+                height: var(--logo2-h);
+                max-height: 26dvh;
+                max-width: 44vw;
+            }
+        }
+
         /* Gili Deep Ocean Neon Glow */
         .glow-cyan {
             text-shadow: 0 0 25px rgba(56, 189, 248, 0.7), 0 0 50px rgba(14, 165, 233, 0.4);
@@ -32,24 +94,27 @@
             box-shadow: 0 8px 32px 0 rgba(2, 132, 199, 0.25), inset 0 0 0 1px rgba(56, 189, 248, 0.25);
         }
         .glass-panel {
-            background: rgba(15, 23, 42, 0.55);
+            background: rgba(15, 23, 42, 0.58);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border: 1px solid rgba(56, 189, 248, 0.2);
         }
-        /* Custom Range Slider for Background Dimming */
+
+        /* Touch-Friendly Range Sliders */
         input[type=range] {
             -webkit-appearance: none;
             background: transparent;
+            height: 24px;
+            touch-action: pan-y;
         }
         input[type=range]::-webkit-slider-thumb {
             -webkit-appearance: none;
-            height: 16px;
-            width: 16px;
+            height: 18px;
+            width: 18px;
             border-radius: 50%;
             background: #38bdf8;
             cursor: pointer;
-            margin-top: -6px;
+            margin-top: -7px;
             box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
         }
         input[type=range]::-webkit-slider-runnable-track {
@@ -59,9 +124,15 @@
             background: rgba(56, 189, 248, 0.3);
             border-radius: 2px;
         }
+
+        .modal-scroll {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+        }
+
         @keyframes float {
             0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-8px); }
+            50% { transform: translateY(-6px); }
         }
         .animate-float {
             animation: float 5s ease-in-out infinite;
@@ -75,13 +146,15 @@
         }
     </style>
 </head>
-<body class="min-h-screen relative flex flex-col justify-between selection:bg-sky-500 selection:text-white">
+<body class="relative flex flex-col justify-between selection:bg-sky-500 selection:text-white">
 
     <!-- Background Layer (Default Deep Ocean Gradient) -->
     <div id="bg-default" class="fixed inset-0 z-0 bg-gradient-to-b from-[#020617] via-[#061838] to-[#030b1c]">
-        <div class="ocean-orb absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-sky-600/20 blur-[120px] pointer-events-none"></div>
-        <div class="ocean-orb absolute bottom-[-10%] right-[-10%] w-[55vw] h-[55vw] rounded-full bg-blue-700/20 blur-[130px] pointer-events-none" style="animation-delay: 4s;"></div>
-        <div class="ocean-orb absolute top-[35%] left-[30%] w-[40vw] h-[40vw] rounded-full bg-cyan-500/10 blur-[100px] pointer-events-none" style="animation-delay: 2s;"></div>
+        <div class="ocean-orb absolute top-[-10%] left-[-10%] w-[55vw] h-[55vw] rounded-full bg-sky-600/20 blur-[100px] sm:blur-[120px] pointer-events-none"></div>
+        <div class="ocean-orb absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] rounded-full bg-blue-700/20 blur-[110px] sm:blur-[130px] pointer-events-none" style="animation-delay: 4s;"></div>
+        <div class="ocean-orb absolute top-[35%] left-[30%] w-[45vw] h-[45vw] rounded-full bg-cyan-500/10 blur-[90px] sm:blur-[100px] pointer-events-none" style="animation-delay: 2s;"></div>
+    </div>
+
     <!-- Custom Background Media Container (Photo, Video, or Google Drive Slideshow) -->
     <div id="bg-custom-wrapper" class="fixed inset-0 z-0 hidden overflow-hidden">
         <img id="bg-custom-img" src="" alt="Custom Background" style="transform: translate(0%, 0%) scale(1); transform-origin: center center;" class="hidden w-full h-full object-cover object-center transition-opacity duration-700 will-change-transform">
@@ -97,102 +170,97 @@
     <canvas id="confetti-canvas" class="fixed inset-0 z-20 pointer-events-none w-full h-full"></canvas>
 
     <!-- Header & Gili Trawangan Time Info -->
-    <header class="relative z-20 w-full max-w-6xl mx-auto px-4 pt-6 pb-2 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <!-- Discreet Settings Button & Location Badge -->
-        <div class="flex items-center gap-2.5">
-            <button id="btn-open-settings" type="button" title="Settings & Customization" class="glass-panel w-10 h-10 rounded-full flex items-center justify-center text-sky-300/75 hover:text-white hover:border-sky-400/50 transition shadow-lg cursor-pointer active:scale-95">
-                <i class="fa-solid fa-gear text-sm"></i>
+    <header class="relative z-20 w-full max-w-6xl mx-auto px-3 sm:px-6 pt-3 sm:pt-6 pb-2 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+        <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+            <button id="btn-open-settings" type="button" aria-label="Settings & Customization" title="Settings & Customization" class="glass-panel shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-sky-300/80 hover:text-white hover:border-sky-400/50 transition shadow-lg cursor-pointer active:scale-95">
+                <i class="fa-solid fa-gear text-xs sm:text-sm"></i>
             </button>
 
-            <div class="glass-panel px-4 py-2 rounded-full flex items-center gap-2.5 text-sm font-medium text-sky-200 shadow-lg">
-                <span class="relative flex h-2.5 w-2.5">
+            <div class="glass-panel px-3 sm:px-4 py-1.5 sm:py-2 rounded-full flex items-center gap-1.5 sm:gap-2.5 text-xs sm:text-sm font-medium text-sky-200 shadow-lg truncate">
+                <span class="relative flex h-2 w-2 sm:h-2.5 sm:w-2.5 shrink-0">
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-400"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 sm:h-2.5 sm:w-2.5 bg-cyan-400"></span>
                 </span>
-                <i class="fa-solid fa-location-dot text-cyan-400"></i>
-                <span>Gili Trawangan, Lombok (WITA / UTC+8)</span>
+                <i class="fa-solid fa-location-dot text-cyan-400 shrink-0"></i>
+                <span class="truncate">
+                    <span class="sm:hidden">Gili Trawangan (WITA)</span>
+                    <span class="hidden sm:inline">Gili Trawangan, Lombok (WITA / UTC+8)</span>
+                </span>
             </div>
         </div>
 
         <!-- Live WITA Clock -->
-        <div class="glass-panel px-4 py-2 rounded-full flex items-center gap-2 text-sm text-slate-200 shadow-lg">
+        <div class="glass-panel px-3 sm:px-4 py-1.5 sm:py-2 rounded-full flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-slate-200 shadow-lg ml-auto sm:ml-0">
             <i class="fa-regular fa-clock text-sky-400"></i>
             <span class="text-slate-400 hidden md:inline">Gili Local Time:</span>
             <span id="live-wita-clock" class="font-mono-num font-bold text-sky-300 tracking-wide">--:--:-- WITA</span>
         </div>
     </header>
 
-    <!-- Main Content (Positioned at the bottom so background photos stay clearly visible) -->
-   <main class="relative z-20 flex-grow flex flex-col items-center justify-end px-4 pt-4 pb-6 sm:pb-8 text-center max-w-5xl mx-auto w-full">
+    <!-- Main Content -->
+    <main class="relative z-20 flex-grow flex flex-col items-center justify-end px-3 sm:px-6 pt-3 pb-5 sm:pb-8 lg:pb-10 text-center max-w-5xl mx-auto w-full">
         
-        <!-- Dual Logo Display Container (Supports 1 or 2 Side-by-Side Logos) -->
-        <div id="dual-logo-container" class="hidden mb-4 animate-float">
-            <div class="inline-flex flex-wrap items-center justify-center gap-5 sm:gap-8">
-                <!-- Logo 1 Slot -->
-                <div id="logo-1-wrapper" class="hidden transition-all duration-300">
-                    <img id="logo-1-img" src="" alt="Event Logo 1" style="height: 110px;" class="w-auto max-w-[85vw] sm:max-w-[460px] object-contain transition-all duration-300 drop-shadow-[0_0_20px_rgba(56,189,248,0.45)]">
+        <!-- Dual Logo Display Container -->
+        <div id="dual-logo-container" class="hidden mb-3 sm:mb-4 animate-float w-full">
+            <div id="dual-logo-inner" class="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-6 md:gap-8 max-w-full">
+                <div id="logo-1-wrapper" class="hidden transition-all duration-300 flex items-center justify-center">
+                    <img id="logo-1-img" src="" alt="Event Logo 1" class="responsive-logo-1 object-contain transition-all duration-300 drop-shadow-[0_0_20px_rgba(56,189,248,0.45)]">
                 </div>
 
-                <!-- Subtle Divider (Visible only when both logos are active) -->
-                <div id="dual-logo-divider" class="hidden h-14 sm:h-20 w-[1px] bg-gradient-to-b from-transparent via-sky-400/50 to-transparent"></div>
+                <div id="dual-logo-divider" class="hidden h-10 sm:h-16 md:h-20 w-[1px] bg-gradient-to-b from-transparent via-sky-400/50 to-transparent"></div>
 
-                <!-- Logo 2 Slot -->
-                <div id="logo-2-wrapper" class="hidden transition-all duration-300">
-                    <img id="logo-2-img" src="" alt="Event Logo 2" style="height: 110px;" class="w-auto max-w-[85vw] sm:max-w-[460px] object-contain transition-all duration-300 drop-shadow-[0_0_20px_rgba(56,189,248,0.45)]">
+                <div id="logo-2-wrapper" class="hidden transition-all duration-300 flex items-center justify-center">
+                    <img id="logo-2-img" src="" alt="Event Logo 2" class="responsive-logo-2 object-contain transition-all duration-300 drop-shadow-[0_0_20px_rgba(56,189,248,0.45)]">
                 </div>
             </div>
         </div>
 
         <!-- Subtitle Badge -->
-        <div id="subtitle-badge" class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-semibold uppercase tracking-widest mb-2.5 backdrop-blur-md">
+        <div id="subtitle-badge" class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-[10px] sm:text-xs font-semibold uppercase tracking-widest mb-2 sm:mb-2.5 backdrop-blur-md">
             <i class="fa-solid fa-sparkles text-cyan-300"></i>
             <span>Counting Down to Midnight</span>
         </div>
 
         <!-- Main Title -->
-        <h1 id="main-title" class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white mb-2 glow-cyan leading-tight">
+        <h1 id="main-title" class="hero-title-fluid font-extrabold tracking-tight text-white mb-1.5 sm:mb-2 glow-cyan">
             New Year <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-400 to-blue-500">2027</span>
         </h1>
         
-        <p id="main-desc" class="text-slate-200 text-xs sm:text-sm md:text-base max-w-xl mx-auto mb-5 sm:mb-6">
+        <p id="main-desc" class="text-slate-200 text-xs sm:text-sm md:text-base max-w-xl mx-auto mb-4 sm:mb-6 px-1 leading-relaxed">
             Get ready to welcome the first dawn of 2027 on the tropical island of Gili Trawangan under shimmering ocean-blue skies and fireworks.
         </p>
 
         <!-- Countdown Cards Grid -->
-        <div id="countdown-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 w-full max-w-3xl">
-            <!-- Days -->
-            <div class="glass-panel glow-box rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 flex flex-col items-center justify-center transform transition hover:scale-105 duration-300">
-                <span id="days" class="font-mono-num text-3xl sm:text-5xl md:text-6xl font-extrabold text-white glow-cyan">00</span>
-                <span class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-sky-400 mt-1.5">Days</span>
+        <div id="countdown-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 md:gap-5 w-full max-w-3xl">
+            <div class="glass-panel glow-box rounded-2xl sm:rounded-3xl py-3 px-2 sm:p-5 flex flex-col items-center justify-center transform transition hover:scale-105 duration-300">
+                <span id="days" class="font-mono-num countdown-digit-fluid font-extrabold text-white glow-cyan">00</span>
+                <span class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-sky-400 mt-1.5">Days</span>
             </div>
-            <!-- Hours -->
-            <div class="glass-panel glow-box rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 flex flex-col items-center justify-center transform transition hover:scale-105 duration-300">
-                <span id="hours" class="font-mono-num text-3xl sm:text-5xl md:text-6xl font-extrabold text-white glow-cyan">00</span>
-                <span class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-sky-400 mt-1.5">Hours</span>
+            <div class="glass-panel glow-box rounded-2xl sm:rounded-3xl py-3 px-2 sm:p-5 flex flex-col items-center justify-center transform transition hover:scale-105 duration-300">
+                <span id="hours" class="font-mono-num countdown-digit-fluid font-extrabold text-white glow-cyan">00</span>
+                <span class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-sky-400 mt-1.5">Hours</span>
             </div>
-            <!-- Minutes -->
-            <div class="glass-panel glow-box rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 flex flex-col items-center justify-center transform transition hover:scale-105 duration-300">
-                <span id="minutes" class="font-mono-num text-3xl sm:text-5xl md:text-6xl font-extrabold text-white glow-cyan">00</span>
-                <span class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-sky-400 mt-1.5">Minutes</span>
+            <div class="glass-panel glow-box rounded-2xl sm:rounded-3xl py-3 px-2 sm:p-5 flex flex-col items-center justify-center transform transition hover:scale-105 duration-300">
+                <span id="minutes" class="font-mono-num countdown-digit-fluid font-extrabold text-white glow-cyan">00</span>
+                <span class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-sky-400 mt-1.5">Minutes</span>
             </div>
-            <!-- Seconds -->
-            <div class="glass-panel glow-box rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 flex flex-col items-center justify-center transform transition hover:scale-105 duration-300 relative overflow-hidden">
+            <div class="glass-panel glow-box rounded-2xl sm:rounded-3xl py-3 px-2 sm:p-5 flex flex-col items-center justify-center transform transition hover:scale-105 duration-300 relative overflow-hidden">
                 <div class="absolute inset-0 bg-sky-500/10 animate-pulse pointer-events-none"></div>
-                <span id="seconds" class="font-mono-num text-3xl sm:text-5xl md:text-6xl font-extrabold text-cyan-300 glow-cyan">00</span>
-                <span class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-cyan-300 mt-1.5">Seconds</span>
+                <span id="seconds" class="font-mono-num countdown-digit-fluid font-extrabold text-cyan-300 glow-cyan">00</span>
+                <span class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-cyan-300 mt-1.5">Seconds</span>
             </div>
         </div>
 
-        <!-- Celebration Banner (Shown at 2027 or Simulation Mode) -->
-        <div id="celebration-banner" class="hidden w-full max-w-3xl glass-panel glow-box rounded-3xl p-5 sm:p-8 border-2 border-cyan-400/50 bg-gradient-to-b from-sky-900/60 to-blue-950/80 transform transition-all duration-500">
-            <div class="text-cyan-300 text-2xl sm:text-3xl mb-2">
+        <!-- Celebration Banner -->
+        <div id="celebration-banner" class="hidden w-full max-w-3xl glass-panel glow-box rounded-2xl sm:rounded-3xl p-4 sm:p-8 border-2 border-cyan-400/50 bg-gradient-to-b from-sky-900/60 to-blue-950/80 transform transition-all duration-500">
+            <div class="text-cyan-300 text-xl sm:text-3xl mb-2">
                 <i class="fa-solid fa-champagne-glasses mx-2 animate-bounce"></i>
                 <i class="fa-solid fa-wand-magic-sparkles mx-2"></i>
             </div>
-            <h2 class="text-2xl sm:text-4xl font-extrabold text-white glow-cyan mb-2">
+            <h2 class="text-xl sm:text-3xl md:text-4xl font-extrabold text-white glow-cyan mb-1.5 sm:mb-2">
                 Happy New Year 2027!
             </h2>
-            <p class="text-sky-200 text-sm sm:text-lg font-medium">
+            <p class="text-sky-200 text-xs sm:text-base md:text-lg font-medium">
                 Gili Trawangan • Wishing you a year filled with joy, peace, and new island adventures!
             </p>
         </div>
@@ -200,17 +268,50 @@
     </main>
 
     <!-- Settings & Customization Modal -->
-    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-        <div class="glass-panel rounded-3xl max-w-md w-full p-6 border border-sky-400/30 shadow-2xl text-left relative max-h-[90vh] overflow-y-auto">
-            <button id="btn-close-modal" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer">
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="glass-panel modal-scroll rounded-2xl sm:rounded-3xl max-w-md w-full p-4 sm:p-6 border border-sky-400/30 shadow-2xl text-left relative max-h-[88dvh] overflow-y-auto">
+            <button id="btn-close-modal" type="button" aria-label="Close settings" class="sticky top-0 float-right z-10 w-8 h-8 rounded-full bg-slate-800/95 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer">
                 <i class="fa-solid fa-xmark"></i>
             </button>
             
-            <h3 class="text-xl font-bold text-white mb-1 flex items-center gap-2">
+            <h3 class="text-lg sm:text-xl font-bold text-white mb-1 flex items-center gap-2 pr-8">
                 <i class="fa-solid fa-sliders text-sky-400"></i>
-                <span>Display & Effects Settings</span>
+                <span>Display & Server Sync</span>
             </h3>
-            <p class="text-xs text-slate-300 mb-5">Upload up to two logos, customize the full-screen background, simulate 2027, and control visual effects.</p>
+            <p class="text-xs text-slate-300 mb-4 sm:mb-5">Customize logos, backgrounds, effects, and sync settings to your server across all devices.</p>
+
+            <!-- Section 0: Server-Side Persistence Sync -->
+            <div class="mb-5 pb-5 border-b border-sky-500/20">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-cloud-arrow-up text-emerald-400"></i>
+                        <span>Server-Side Persistence</span>
+                    </span>
+                    <span id="server-sync-badge" class="text-[10px] font-mono-num px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                        Local Cache Active
+                    </span>
+                </div>
+                <p class="text-[11px] sm:text-[10px] text-slate-400 mb-2.5 leading-relaxed">
+                    Connect a REST JSON endpoint (e.g., <strong>JSONBin.io</strong>, <strong>Firebase Realtime DB</strong>, or your own Node/PHP API) so changes persist across all devices.
+                </p>
+                <div class="space-y-2 mb-2.5">
+                    <input id="server-endpoint-input" type="url" placeholder="Server API URL (e.g., https://api.jsonbin.io/v3/b/YOUR_BIN_ID)" class="w-full px-3 py-2 rounded-xl bg-slate-950/85 border border-slate-700/80 focus:border-emerald-400 focus:outline-none text-xs sm:text-[11px] text-sky-100 placeholder-slate-600 font-mono-num">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input id="server-header-name-input" type="text" placeholder="Auth Header (e.g. X-Master-Key)" class="w-full px-3 py-2 rounded-xl bg-slate-950/85 border border-slate-700/80 focus:border-emerald-400 focus:outline-none text-xs sm:text-[11px] text-sky-100 placeholder-slate-600 font-mono-num">
+                        <input id="server-api-key-input" type="password" placeholder="API Key / Bearer Token" class="w-full px-3 py-2 rounded-xl bg-slate-950/85 border border-slate-700/80 focus:border-emerald-400 focus:outline-none text-xs sm:text-[11px] text-sky-100 placeholder-slate-600 font-mono-num">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button id="btn-push-server" type="button" class="px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-emerald-200 font-semibold text-xs sm:text-[11px] flex items-center justify-center gap-1.5 transition cursor-pointer">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span>Save to Server</span>
+                    </button>
+                    <button id="btn-pull-server" type="button" class="px-3 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/40 text-sky-200 font-semibold text-xs sm:text-[11px] flex items-center justify-center gap-1.5 transition cursor-pointer">
+                        <i class="fa-solid fa-cloud-arrow-down"></i>
+                        <span>Load from Server</span>
+                    </button>
+                </div>
+            </div>
 
             <!-- Section 1: Dual Logos Upload & Customization -->
             <div class="mb-5 pb-5 border-b border-sky-500/20">
@@ -219,40 +320,39 @@
                     <span class="text-[11px] text-slate-400">PNG, SVG, JPG, WebP</span>
                 </div>
 
-                <div class="grid grid-cols-2 gap-3 mb-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3.5">
                     <!-- Logo 1 Control Card -->
                     <div class="p-3 rounded-2xl bg-slate-900/65 border border-sky-500/25 flex flex-col items-center text-center">
                         <span class="text-[11px] font-bold uppercase tracking-wider text-sky-300 mb-2">Logo 1</span>
-                        <div class="w-full h-16 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-center overflow-hidden mb-2.5 px-2">
-                            <img id="logo-1-preview" src="" alt="Logo 1 Preview" class="hidden max-h-14 w-auto object-contain transition-all duration-200">
+                        <div class="w-full h-14 sm:h-16 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-center overflow-hidden mb-2.5 px-2">
+                            <img id="logo-1-preview" src="" alt="Logo 1 Preview" class="hidden max-h-12 sm:max-h-14 w-auto object-contain transition-all duration-200">
                             <span id="logo-1-empty" class="text-[11px] text-slate-500 flex flex-col items-center gap-1">
                                 <i class="fa-regular fa-image text-sm text-sky-500/50"></i>
                                 <span>No Logo 1</span>
                             </span>
                         </div>
                         <div class="flex items-center gap-1.5 w-full mb-2.5">
-                            <label for="logo-1-upload" class="flex-1 py-1.5 px-2 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/40 text-sky-200 text-[11px] font-semibold cursor-pointer transition text-center">
+                            <label for="logo-1-upload" class="flex-1 py-2 sm:py-1.5 px-2 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/40 text-sky-200 text-xs sm:text-[11px] font-semibold cursor-pointer transition text-center">
                                 <i class="fa-solid fa-upload mr-1"></i> Upload
                                 <input id="logo-1-upload" type="file" accept="image/*" class="hidden">
                             </label>
-                            <button id="btn-remove-logo-1" type="button" title="Remove Logo 1" class="hidden py-1.5 px-2.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 border border-rose-500/40 text-rose-200 text-[11px] cursor-pointer transition">
+                            <button id="btn-remove-logo-1" type="button" title="Remove Logo 1" class="hidden py-2 sm:py-1.5 px-2.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 border border-rose-500/40 text-rose-200 text-xs sm:text-[11px] cursor-pointer transition">
                                 <i class="fa-solid fa-trash-can"></i>
                             </button>
                         </div>
-                        <!-- Logo 1 Scale & Color Controls -->
                         <div class="w-full text-left pt-2 border-t border-slate-800/80">
-                            <div class="flex justify-between text-[10px] text-slate-300 mb-1">
+                            <div class="flex justify-between text-[11px] sm:text-[10px] text-slate-300 mb-0.5">
                                 <span>Scale</span>
                                 <span id="logo-1-size-val" class="font-mono-num text-sky-300">110px</span>
                             </div>
-                            <input id="logo-1-size-slider" type="range" min="50" max="320" value="110" class="w-full mb-2">
-                            <span class="block text-[10px] text-slate-300 mb-1">Color Tint</span>
-                            <div id="logo-1-colors" class="flex items-center justify-between gap-1">
-                                <button type="button" data-slot="1" data-color="original" title="Original Color" class="w-5 h-5 rounded-full border-2 border-sky-400 bg-gradient-to-tr from-slate-700 via-sky-400 to-amber-300 cursor-pointer transition transform scale-110"></button>
-                                <button type="button" data-slot="1" data-color="white" title="Pure White" class="w-5 h-5 rounded-full border border-slate-600 bg-white cursor-pointer transition"></button>
-                                <button type="button" data-slot="1" data-color="cyan" title="Ocean Cyan" class="w-5 h-5 rounded-full border border-slate-600 bg-cyan-400 cursor-pointer transition"></button>
-                                <button type="button" data-slot="1" data-color="blue" title="Royal Blue" class="w-5 h-5 rounded-full border border-slate-600 bg-blue-500 cursor-pointer transition"></button>
-                                <button type="button" data-slot="1" data-color="gold" title="Warm Gold" class="w-5 h-5 rounded-full border border-slate-600 bg-amber-300 cursor-pointer transition"></button>
+                            <input id="logo-1-size-slider" type="range" min="50" max="320" value="110" class="w-full mb-1.5">
+                            <span class="block text-[11px] sm:text-[10px] text-slate-300 mb-1.5">Color Tint</span>
+                            <div id="logo-1-colors" class="flex items-center justify-between gap-1.5">
+                                <button type="button" data-slot="1" data-color="original" title="Original Color" class="w-6 h-6 sm:w-5 sm:h-5 rounded-full border-2 border-sky-400 bg-gradient-to-tr from-slate-700 via-sky-400 to-amber-300 cursor-pointer transition transform scale-110"></button>
+                                <button type="button" data-slot="1" data-color="white" title="Pure White" class="w-6 h-6 sm:w-5 sm:h-5 rounded-full border border-slate-600 bg-white cursor-pointer transition"></button>
+                                <button type="button" data-slot="1" data-color="cyan" title="Ocean Cyan" class="w-6 h-6 sm:w-5 sm:h-5 rounded-full border border-slate-600 bg-cyan-400 cursor-pointer transition"></button>
+                                <button type="button" data-slot="1" data-color="blue" title="Royal Blue" class="w-6 h-6 sm:w-5 sm:h-5 rounded-full border border-slate-600 bg-blue-500 cursor-pointer transition"></button>
+                                <button type="button" data-slot="1" data-color="gold" title="Warm Gold" class="w-6 h-6 sm:w-5 sm:h-5 rounded-full border border-slate-600 bg-amber-300 cursor-pointer transition"></button>
                             </div>
                         </div>
                     </div>
@@ -260,36 +360,35 @@
                     <!-- Logo 2 Control Card -->
                     <div class="p-3 rounded-2xl bg-slate-900/65 border border-sky-500/25 flex flex-col items-center text-center">
                         <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-2">Logo 2</span>
-                        <div class="w-full h-16 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-center overflow-hidden mb-2.5 px-2">
-                            <img id="logo-2-preview" src="" alt="Logo 2 Preview" class="hidden max-h-14 w-auto object-contain transition-all duration-200">
+                        <div class="w-full h-14 sm:h-16 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-center overflow-hidden mb-2.5 px-2">
+                            <img id="logo-2-preview" src="" alt="Logo 2 Preview" class="hidden max-h-12 sm:max-h-14 w-auto object-contain transition-all duration-200">
                             <span id="logo-2-empty" class="text-[11px] text-slate-500 flex flex-col items-center gap-1">
                                 <i class="fa-regular fa-image text-sm text-cyan-500/50"></i>
                                 <span>No Logo 2</span>
                             </span>
                         </div>
                         <div class="flex items-center gap-1.5 w-full mb-2.5">
-                            <label for="logo-2-upload" class="flex-1 py-1.5 px-2 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/40 text-cyan-200 text-[11px] font-semibold cursor-pointer transition text-center">
+                            <label for="logo-2-upload" class="flex-1 py-2 sm:py-1.5 px-2 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/40 text-cyan-200 text-xs sm:text-[11px] font-semibold cursor-pointer transition text-center">
                                 <i class="fa-solid fa-upload mr-1"></i> Upload
                                 <input id="logo-2-upload" type="file" accept="image/*" class="hidden">
                             </label>
-                            <button id="btn-remove-logo-2" type="button" title="Remove Logo 2" class="hidden py-1.5 px-2.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 border border-rose-500/40 text-rose-200 text-[11px] cursor-pointer transition">
+                            <button id="btn-remove-logo-2" type="button" title="Remove Logo 2" class="hidden py-2 sm:py-1.5 px-2.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 border border-rose-500/40 text-rose-200 text-xs sm:text-[11px] cursor-pointer transition">
                                 <i class="fa-solid fa-trash-can"></i>
                             </button>
                         </div>
-                        <!-- Logo 2 Scale & Color Controls -->
                         <div class="w-full text-left pt-2 border-t border-slate-800/80">
-                            <div class="flex justify-between text-[10px] text-slate-300 mb-1">
+                            <div class="flex justify-between text-[11px] sm:text-[10px] text-slate-300 mb-0.5">
                                 <span>Scale</span>
                                 <span id="logo-2-size-val" class="font-mono-num text-cyan-300">110px</span>
                             </div>
-                            <input id="logo-2-size-slider" type="range" min="50" max="320" value="110" class="w-full mb-2">
-                            <span class="block text-[10px] text-slate-300 mb-1">Color Tint</span>
-                            <div id="logo-2-colors" class="flex items-center justify-between gap-1">
-                                <button type="button" data-slot="2" data-color="original" title="Original Color" class="w-5 h-5 rounded-full border-2 border-cyan-400 bg-gradient-to-tr from-slate-700 via-sky-400 to-amber-300 cursor-pointer transition transform scale-110"></button>
-                                <button type="button" data-slot="2" data-color="white" title="Pure White" class="w-5 h-5 rounded-full border border-slate-600 bg-white cursor-pointer transition"></button>
-                                <button type="button" data-slot="2" data-color="cyan" title="Ocean Cyan" class="w-5 h-5 rounded-full border border-slate-600 bg-cyan-400 cursor-pointer transition"></button>
-                                <button type="button" data-slot="2" data-color="blue" title="Royal Blue" class="w-5 h-5 rounded-full border border-slate-600 bg-blue-500 cursor-pointer transition"></button>
-                                <button type="button" data-slot="2" data-color="gold" title="Warm Gold" class="w-5 h-5 rounded-full border border-slate-600 bg-amber-300 cursor-pointer transition"></button>
+                            <input id="logo-2-size-slider" type="range" min="50" max="320" value="110" class="w-full mb-1.5">
+                            <span class="block text-[11px] sm:text-[10px] text-slate-300 mb-1.5">Color Tint</span>
+                            <div id="logo-2-colors" class="flex items-center justify-between gap-1.5">
+                                <button type="button" data-slot="2" data-color="original" title="Original Color" class="w-6 h-6 sm:w-5 sm:h-5 rounded-full border-2 border-cyan-400 bg-gradient-to-tr from-slate-700 via-sky-400 to-amber-300 cursor-pointer transition transform scale-110"></button>
+                                <button type="button" data-slot="2" data-color="white" title="Pure White" class="w-6 h-6 sm:w-5 sm:h-5 rounded-full border border-slate-600 bg-white cursor-pointer transition"></button>
+                                <button type="button" data-slot="2" data-color="cyan" title="Ocean Cyan" class="w-6 h-6 sm:w-5 sm:h-5 rounded-full border border-slate-600 bg-cyan-400 cursor-pointer transition"></button>
+                                <button type="button" data-slot="2" data-color="blue" title="Royal Blue" class="w-6 h-6 sm:w-5 sm:h-5 rounded-full border border-slate-600 bg-blue-500 cursor-pointer transition"></button>
+                                <button type="button" data-slot="2" data-color="gold" title="Warm Gold" class="w-6 h-6 sm:w-5 sm:h-5 rounded-full border border-slate-600 bg-amber-300 cursor-pointer transition"></button>
                             </div>
                         </div>
                     </div>
@@ -303,8 +402,8 @@
                             Remove Media
                         </button>
                     </div>
-                    <label for="bg-upload" class="w-full py-2.5 px-3 rounded-xl bg-slate-900/75 hover:bg-slate-800/80 border border-dashed border-sky-400/40 text-sky-200 text-xs font-medium cursor-pointer transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-film text-sky-400"></i>
+                    <label for="bg-upload" class="w-full py-3 sm:py-2.5 px-3 rounded-xl bg-slate-900/75 hover:bg-slate-800/80 border border-dashed border-sky-400/40 text-sky-200 text-xs font-medium cursor-pointer transition flex items-center justify-center gap-2 text-center">
+                        <i class="fa-solid fa-film text-sky-400 shrink-0"></i>
                         <span>Choose Photo or Video (JPG, PNG, MP4, WebM)</span>
                         <input id="bg-upload" type="file" accept="image/*,video/*" class="hidden">
                     </label>
@@ -318,31 +417,31 @@
                             </span>
                             <span id="gdrive-slide-count" class="text-[10px] font-mono-num text-slate-400">0 slides</span>
                         </div>
-                        <p class="text-[10px] text-slate-400 mb-2 leading-relaxed">
+                        <p class="text-[11px] sm:text-[10px] text-slate-400 mb-2 leading-relaxed">
                             Paste public Google Drive <strong>photo links</strong> (one per line) OR a <strong>shared Google Drive folder link</strong> (set to <em>"Anyone with the link"</em>).
                         </p>
-                        <textarea id="gdrive-links-input" rows="3" placeholder="Paste Google Drive photo links or folder link here...&#10;https://drive.google.com/file/d/FILE_ID/view?usp=sharing&#10;https://drive.google.com/drive/folders/FOLDER_ID?usp=sharing" class="w-full p-2 rounded-xl bg-slate-950/80 border border-slate-700/80 focus:border-sky-400 focus:outline-none text-[11px] text-sky-100 placeholder-slate-600 font-mono-num mb-2 resize-none"></textarea>
+                        <textarea id="gdrive-links-input" rows="3" placeholder="Paste Google Drive photo links or folder link here...&#10;https://drive.google.com/file/d/FILE_ID/view?usp=sharing&#10;https://drive.google.com/drive/folders/FOLDER_ID?usp=sharing" class="w-full p-2.5 sm:p-2 rounded-xl bg-slate-950/80 border border-slate-700/80 focus:border-sky-400 focus:outline-none text-xs sm:text-[11px] text-sky-100 placeholder-slate-600 font-mono-num mb-2 resize-none"></textarea>
                         
-                        <div class="flex items-center justify-between gap-2 mb-2">
-                            <div class="flex items-center gap-1.5 text-[11px] text-slate-300">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <div class="flex items-center gap-1.5 text-xs sm:text-[11px] text-slate-300">
                                 <span>Interval:</span>
-                                <select id="slideshow-interval-select" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-sky-200 focus:outline-none focus:border-sky-400">
+                                <select id="slideshow-interval-select" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 sm:py-1 text-xs sm:text-[11px] text-sky-200 focus:outline-none focus:border-sky-400">
                                     <option value="3000">3 sec</option>
                                     <option value="5000" selected>5 sec</option>
                                     <option value="8000">8 sec</option>
                                     <option value="12000">12 sec</option>
                                 </select>
                             </div>
-                            <button id="btn-start-gdrive-slideshow" type="button" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-cyan-500 to-sky-600 hover:from-cyan-400 hover:to-sky-500 text-slate-950 font-bold text-[11px] cursor-pointer transition flex items-center gap-1.5 shadow-md shadow-cyan-500/20">
+                            <button id="btn-start-gdrive-slideshow" type="button" class="px-3.5 py-2 sm:py-1.5 rounded-lg bg-gradient-to-r from-cyan-500 to-sky-600 hover:from-cyan-400 hover:to-sky-500 text-slate-950 font-bold text-xs sm:text-[11px] cursor-pointer transition flex items-center gap-1.5 shadow-md shadow-cyan-500/20">
                                 <i class="fa-solid fa-images"></i>
                                 <span>Start Slideshow</span>
                             </button>
                         </div>
 
                         <!-- Local Multi-Photo Slideshow Alternative -->
-                        <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
-                            <span class="text-[10px] text-slate-400">Or select multiple photos from device:</span>
-                            <label for="local-slideshow-upload" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-sky-500/30 text-sky-200 text-[10px] font-semibold cursor-pointer transition flex items-center gap-1">
+                        <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-[11px] sm:text-[10px] text-slate-400">Or select multiple photos from device:</span>
+                            <label for="local-slideshow-upload" class="px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-sky-500/30 text-sky-200 text-[11px] sm:text-[10px] font-semibold cursor-pointer transition flex items-center gap-1">
                                 <i class="fa-solid fa-folder-open text-sky-400"></i>
                                 <span>Select Photos</span>
                                 <input id="local-slideshow-upload" type="file" accept="image/*" multiple class="hidden">
@@ -350,29 +449,29 @@
                         </div>
 
                         <!-- Active Slideshow Status Bar -->
-                        <div id="gdrive-status-bar" class="hidden mt-2 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px]">
+                        <div id="gdrive-status-bar" class="hidden mt-2 pt-2 border-t border-slate-800 flex items-center justify-between gap-2 text-[11px]">
                             <span id="gdrive-status-text" class="text-emerald-300 flex items-center gap-1.5">
-                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
                                 <span>Slide 1 of 1</span>
                             </span>
-                            <div class="flex items-center gap-1.5">
-                                <button id="btn-prev-slide" type="button" title="Previous Slide" class="w-6 h-6 rounded-md bg-slate-800 hover:bg-slate-700 text-sky-300 flex items-center justify-center cursor-pointer">
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button id="btn-prev-slide" type="button" title="Previous Slide" class="w-7 h-7 sm:w-6 sm:h-6 rounded-md bg-slate-800 hover:bg-slate-700 text-sky-300 flex items-center justify-center cursor-pointer">
                                     <i class="fa-solid fa-chevron-left text-[10px]"></i>
                                 </button>
-                                <button id="btn-next-slide" type="button" title="Next Slide" class="w-6 h-6 rounded-md bg-slate-800 hover:bg-slate-700 text-sky-300 flex items-center justify-center cursor-pointer">
+                                <button id="btn-next-slide" type="button" title="Next Slide" class="w-7 h-7 sm:w-6 sm:h-6 rounded-md bg-slate-800 hover:bg-slate-700 text-sky-300 flex items-center justify-center cursor-pointer">
                                     <i class="fa-solid fa-chevron-right text-[10px]"></i>
                                 </button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Video Audio Controls (Shown only when a video is active) -->
+                    <!-- Video Audio Controls -->
                     <div id="bg-video-controls" class="hidden mt-2 flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900/70 border border-sky-500/25">
                         <span class="text-[11px] text-sky-200 flex items-center gap-1.5">
                             <i class="fa-solid fa-video text-cyan-400"></i>
                             <span>Looping Background Video</span>
                         </span>
-                        <button id="btn-toggle-bg-mute" type="button" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/40 text-sky-200 text-[11px] font-semibold cursor-pointer transition flex items-center gap-1.5">
+                        <button id="btn-toggle-bg-mute" type="button" class="px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/40 text-sky-200 text-[11px] font-semibold cursor-pointer transition flex items-center gap-1.5">
                             <i id="bg-mute-icon" class="fa-solid fa-volume-xmark"></i>
                             <span id="bg-mute-text">Unmute</span>
                         </button>
@@ -381,7 +480,7 @@
 
                 <div id="overlay-control-group" class="space-y-2.5">
                     <div>
-                        <div class="flex justify-between text-xs text-slate-300 mb-1">
+                        <div class="flex justify-between text-xs text-slate-300 mb-0.5">
                             <span>Background Dimmer</span>
                             <span id="overlay-val" class="font-mono-num text-sky-300">60%</span>
                         </div>
@@ -392,7 +491,7 @@
                     <div id="bg-transform-controls" class="pt-2 border-t border-slate-800/80 space-y-2">
                         <div class="flex items-center justify-between">
                             <span class="text-[11px] font-semibold text-sky-300">Scale & Position</span>
-                            <button id="btn-reset-bg-transform" type="button" class="text-[10px] text-slate-400 hover:text-sky-300 underline cursor-pointer">
+                            <button id="btn-reset-bg-transform" type="button" class="text-[11px] sm:text-[10px] text-slate-400 hover:text-sky-300 underline cursor-pointer">
                                 Reset View
                             </button>
                         </div>
@@ -405,7 +504,7 @@
                             <input id="bg-scale-slider" type="range" min="100" max="250" value="100" class="w-full">
                         </div>
 
-                        <div class="grid grid-cols-2 gap-2.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             <div>
                                 <div class="flex justify-between text-[11px] text-slate-300 mb-0.5">
                                     <span>Position X</span>
@@ -429,20 +528,20 @@
             <div class="mb-5">
                 <label class="block text-xs font-semibold uppercase tracking-wider text-sky-300 mb-2.5">Celebration & Continuous Effects</label>
                 <div class="grid grid-cols-1 gap-2">
-                    <button id="btn-simulate" type="button" class="w-full px-4 py-2.5 rounded-xl bg-indigo-600/35 hover:bg-indigo-600/55 border border-indigo-400/40 text-indigo-100 font-semibold text-xs flex items-center justify-center gap-2 transition cursor-pointer">
+                    <button id="btn-simulate" type="button" class="w-full px-4 py-3 sm:py-2.5 rounded-xl bg-indigo-600/35 hover:bg-indigo-600/55 border border-indigo-400/40 text-indigo-100 font-semibold text-xs flex items-center justify-center gap-2 transition cursor-pointer">
                         <i class="fa-solid fa-play text-indigo-300"></i>
                         <span id="simulate-text">Simulate New Year 2027</span>
                     </button>
-                    <button id="btn-toggle-fx" type="button" class="w-full px-4 py-2.5 rounded-xl bg-cyan-600/25 hover:bg-cyan-600/40 border border-cyan-400/40 text-cyan-100 font-semibold text-xs flex items-center justify-center gap-2 transition cursor-pointer">
+                    <button id="btn-toggle-fx" type="button" class="w-full px-4 py-3 sm:py-2.5 rounded-xl bg-cyan-600/25 hover:bg-cyan-600/40 border border-cyan-400/40 text-cyan-100 font-semibold text-xs flex items-center justify-center gap-2 transition cursor-pointer">
                         <i class="fa-solid fa-infinity text-cyan-300"></i>
                         <span id="toggle-fx-text">Continuous Fireworks & Confetti: ON</span>
                     </button>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button id="btn-firework" type="button" class="px-3 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-semibold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-sky-500/20 transition cursor-pointer">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <button id="btn-firework" type="button" class="px-3 py-3 sm:py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-semibold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-sky-500/20 transition cursor-pointer">
                             <i class="fa-solid fa-explosion"></i>
                             <span>Fireworks Burst</span>
                         </button>
-                        <button id="btn-confetti" type="button" class="px-3 py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+                        <button id="btn-confetti" type="button" class="px-3 py-3 sm:py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
                             <i class="fa-solid fa-burst"></i>
                             <span>Confetti Shower</span>
                         </button>
@@ -452,7 +551,7 @@
 
             <!-- Modal Done Button -->
             <div class="flex justify-end">
-                <button id="btn-done-modal" type="button" class="w-full px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold transition shadow-lg shadow-sky-500/25 cursor-pointer">
+                <button id="btn-done-modal" type="button" class="w-full px-5 py-3 sm:py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold transition shadow-lg shadow-sky-500/25 cursor-pointer">
                     Done
                 </button>
             </div>
@@ -465,7 +564,6 @@
          * 1. GILI TRAWANGAN TIMEZONE CONFIGURATION (WITA / UTC+8)
          * ============================================================================
          */
-        // Target: January 1, 2027 at 00:00:00 WITA (UTC+08:00)
         const TARGET_DATE_STR = "2027-01-01T00:00:00+08:00";
         const targetTimestamp = new Date(TARGET_DATE_STR).getTime();
 
@@ -486,12 +584,10 @@
         const elMainDesc = document.getElementById('main-desc');
         const elSubtitleBadge = document.getElementById('subtitle-badge');
 
-        // Format 2-digit number (e.g. 09)
         function padZero(num) {
             return String(Math.max(0, Math.floor(num))).padStart(2, '0');
         }
 
-        // Update realtime WITA clock (Asia/Makassar)
         function updateWitaClock() {
             try {
                 const now = new Date();
@@ -505,7 +601,6 @@
                 const timeString = formatter.format(now);
                 elLiveClock.textContent = `${timeString} WITA`;
             } catch (e) {
-                // Fallback manual UTC+8 calculation
                 const now = new Date();
                 const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
                 const wita = new Date(utc + (3600000 * 8));
@@ -513,7 +608,6 @@
             }
         }
 
-        // Main live countdown tick loop
         function updateCountdown() {
             updateWitaClock();
 
@@ -590,7 +684,9 @@
         const blueThemeColors = ['#38bdf8', '#0ea5e9', '#0284c7', '#7dd3fc', '#bae6fd', '#e0f2fe', '#ffffff', '#fde047'];
 
         let spinningConfettiPieces = [];
-        const BASE_CONFETTI_COUNT = 85;
+        function getBaseConfettiCount() {
+            return window.innerWidth < 640 ? 50 : 85;
+        }
 
         class SpinningConfetti {
             constructor(x, y, isBurst = false) {
@@ -617,7 +713,6 @@
                     this.isBurst = false;
                 }
 
-                // 3D tumbling & spinning parameters
                 this.angleZ = Math.random() * Math.PI * 2;
                 this.spinZ = (Math.random() - 0.5) * 0.16;
                 this.flipPhase = Math.random() * Math.PI * 2;
@@ -670,14 +765,16 @@
 
         function initContinuousConfetti() {
             spinningConfettiPieces = [];
-            for (let i = 0; i < BASE_CONFETTI_COUNT; i++) {
+            const count = getBaseConfettiCount();
+            for (let i = 0; i < count; i++) {
                 spinningConfettiPieces.push(new SpinningConfetti(Math.random() * cw, Math.random() * ch, false));
             }
         }
 
         function spawnConfettiBurst(x, y, count = 35) {
+            const maxPieces = window.innerWidth < 640 ? 150 : 260;
             for (let i = 0; i < count; i++) {
-                if (spinningConfettiPieces.length > 260) {
+                if (spinningConfettiPieces.length > maxPieces) {
                     spinningConfettiPieces.shift();
                 }
                 spinningConfettiPieces.push(new SpinningConfetti(x, y, true));
@@ -687,7 +784,7 @@
         function triggerBlueConfetti(scale = 1) {
             if (typeof confetti !== 'function') return;
             confetti({
-                particleCount: Math.floor(70 * scale),
+                particleCount: Math.floor((window.innerWidth < 640 ? 45 : 70) * scale),
                 spread: 80,
                 origin: { y: 0.65 },
                 colors: blueThemeColors,
@@ -716,6 +813,7 @@
             confettiCanvas.height = ch;
         }
         window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 120));
         resizeCanvas();
 
         let fireworks = [];
@@ -824,19 +922,21 @@
         }
 
         function createParticles(x, y, hue, isSwirl = true) {
+            const isMobile = cw < 640;
+            const speedScale = isMobile ? 0.72 : 1;
             if (isSwirl) {
                 const arms = 6;
-                const particlesPerArm = 13;
+                const particlesPerArm = isMobile ? 9 : 13;
                 for (let a = 0; a < arms; a++) {
                     const baseAngle = (Math.PI * 2 / arms) * a;
                     for (let p = 0; p < particlesPerArm; p++) {
-                        const speed = 1.5 + (p / particlesPerArm) * 7.5;
+                        const speed = (1.5 + (p / particlesPerArm) * 7.5) * speedScale;
                         const angleOffset = p * 0.08;
                         particles.push(new Particle(x, y, hue, true, baseAngle + angleOffset, speed));
                     }
                 }
             } else {
-                let particleCount = 65;
+                let particleCount = isMobile ? 42 : 65;
                 while (particleCount--) {
                     particles.push(new Particle(x, y, hue, false));
                 }
@@ -846,8 +946,8 @@
         function launchRandomFirework(forceBurst = false) {
             const startX = cw * (0.15 + Math.random() * 0.7);
             const startY = ch;
-            const targetX = cw * (0.1 + Math.random() * 0.8);
-            const targetY = ch * (0.12 + Math.random() * 0.42);
+            const targetX = cw * (0.12 + Math.random() * 0.76);
+            const targetY = ch * (0.12 + Math.random() * 0.40);
             const useSwirl = Math.random() < 0.75;
             fireworks.push(new Firework(startX, startY, targetX, targetY, useSwirl));
 
@@ -874,7 +974,6 @@
         function animateLoop() {
             requestAnimationFrame(animateLoop);
 
-            // Render Fireworks Trail
             ctx.globalCompositeOperation = 'destination-out';
             ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
             ctx.fillRect(0, 0, cw, ch);
@@ -892,7 +991,6 @@
                 particles[j].update(j);
             }
 
-            // Render Continuous Spinning 3D Confetti
             cCtx.clearRect(0, 0, cw, ch);
             if (isContinuousFxEnabled) {
                 for (let k = 0; k < spinningConfettiPieces.length; k++) {
@@ -912,8 +1010,8 @@
         const btnCloseModal = document.getElementById('btn-close-modal');
         const btnDoneModal = document.getElementById('btn-done-modal');
 
-        // Dual logo elements
         const dualLogoContainer = document.getElementById('dual-logo-container');
+        const dualLogoInner = document.getElementById('dual-logo-inner');
         const dualLogoDivider = document.getElementById('dual-logo-divider');
 
         const logo1Wrapper = document.getElementById('logo-1-wrapper');
@@ -934,7 +1032,6 @@
         const logo2SizeSlider = document.getElementById('logo-2-size-slider');
         const logo2SizeVal = document.getElementById('logo-2-size-val');
 
-        const logoFrameRadios = document.querySelectorAll('input[name="logo-frame-style"]');
         const logoColorButtons = document.querySelectorAll('#logo-1-colors button, #logo-2-colors button');
 
         const logoColorFilters = {
@@ -945,7 +1042,6 @@
             gold: 'brightness(0) invert(1) sepia(1) saturate(420%) hue-rotate(5deg) brightness(108%)'
         };
 
-        // Background elements
         const bgCustomWrapper = document.getElementById('bg-custom-wrapper');
         const bgCustomImg = document.getElementById('bg-custom-img');
         const bgSlideshowImgNext = document.getElementById('bg-slideshow-img-next');
@@ -960,7 +1056,6 @@
         const overlaySlider = document.getElementById('overlay-slider');
         const overlayVal = document.getElementById('overlay-val');
 
-        // Background transform & slideshow state
         const bgScaleSlider = document.getElementById('bg-scale-slider');
         const bgScaleVal = document.getElementById('bg-scale-val');
         const bgPosXSlider = document.getElementById('bg-pos-x-slider');
@@ -977,6 +1072,17 @@
         let bgPosX = 0;
         let bgPosY = 0;
 
+        // Track active visual state for Server-Side Persistence
+        let logo1DataUrl = '';
+        let logo2DataUrl = '';
+        let logo1Size = 110;
+        let logo2Size = 110;
+        let logo1ColorKey = 'original';
+        let logo2ColorKey = 'original';
+        let bgMode = 'default'; // 'default' | 'photo' | 'gdrive'
+        let bgPhotoDataUrl = '';
+        let bgDimmerValue = 60;
+
         function updateBackgroundTransform() {
             const transformStr = `translate(${bgPosX}%, ${bgPosY}%) scale(${bgScale / 100})`;
             if (bgCustomImg) bgCustomImg.style.transform = transformStr;
@@ -987,7 +1093,7 @@
             if (bgPosYVal) bgPosYVal.textContent = `${bgPosY}%`;
         }
 
-        function resetBackgroundTransform() {
+        function resetBackgroundTransform(skipSave = false) {
             bgScale = 100;
             bgPosX = 0;
             bgPosY = 0;
@@ -995,9 +1101,9 @@
             if (bgPosXSlider) bgPosXSlider.value = 0;
             if (bgPosYSlider) bgPosYSlider.value = 0;
             updateBackgroundTransform();
+            if (!skipSave) schedulePersistState();
         }
 
-        // Google Drive Slideshow elements
         const gdriveLinksInput = document.getElementById('gdrive-links-input');
         const gdriveSlideCount = document.getElementById('gdrive-slide-count');
         const slideshowIntervalSelect = document.getElementById('slideshow-interval-select');
@@ -1007,7 +1113,7 @@
         const gdriveStatusText = document.getElementById('gdrive-status-text');
         const btnPrevSlide = document.getElementById('btn-prev-slide');
         const btnNextSlide = document.getElementById('btn-next-slide');
-        // Build ranked candidate URLs for a Google Drive file ID so if one endpoint is blocked, the next loads automatically
+
         function buildGoogleDriveCandidates(fileId) {
             return [
                 `https://lh3.googleusercontent.com/d/${fileId}=w1920`,
@@ -1016,18 +1122,15 @@
             ];
         }
 
-        // Extract Google Drive File ID(s) or Folder ID from any Google Drive link format
         function parseGoogleDriveEntry(rawUrl) {
             const trimmed = rawUrl.trim();
             if (!trimmed) return null;
 
-            // Check if it's a Google Drive folder link (/drive/folders/FOLDER_ID or /folderview?id=FOLDER_ID)
             const folderMatch = trimmed.match(/\/folders\/([a-zA-Z0-9_-]+)/) || trimmed.match(/folderview\?id=([a-zA-Z0-9_-]+)/);
             if (folderMatch && folderMatch[1]) {
                 return { type: 'folder', id: folderMatch[1] };
             }
 
-            // Match /file/d/FILE_ID/, /d/FILE_ID/, ?id=FILE_ID, &id=FILE_ID, or lh3.googleusercontent.com/d/FILE_ID
             const fileIdMatch =
                 trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) ||
                 trimmed.match(/\/d\/([a-zA-Z0-9_-]+)/) ||
@@ -1037,14 +1140,12 @@
                 return { type: 'gdrive-file', candidates: buildGoogleDriveCandidates(fileIdMatch[1]) };
             }
 
-            // Also accept any direct image URL
             if (/^https?:\/\/.+/i.test(trimmed)) {
                 return { type: 'direct', candidates: [trimmed] };
             }
             return null;
         }
 
-        // Helper to extract all Drive file IDs from embeddedfolderview HTML while ignoring the folder's own ID
         function extractDriveFileIdsFromHtml(html, folderId) {
             const idSet = new Set();
             const patterns = [
@@ -1069,7 +1170,6 @@
             return Array.from(idSet);
         }
 
-        // Helper with fetch timeout so slow proxies never stall the slideshow loader
         function fetchWithTimeout(url, options = {}, timeoutMs = 4500) {
             const controller = new AbortController();
             const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -1077,7 +1177,6 @@
                 .finally(() => clearTimeout(timer));
         }
 
-        // Fetch image file IDs from a public Google Drive folder via parallel CORS proxies
         async function fetchPublicFolderFileIds(folderId) {
             const targetUrls = [
                 `https://drive.google.com/embeddedfolderview?id=${folderId}#list`,
@@ -1153,7 +1252,7 @@
             const slideItem = slideshowUrls[currentSlideIndex];
 
             gdriveStatusBar.classList.remove('hidden');
-            gdriveStatusText.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>Slide ${currentSlideIndex + 1} of ${slideshowUrls.length}</span>`;
+            gdriveStatusText.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span><span>Slide ${currentSlideIndex + 1} of ${slideshowUrls.length}</span>`;
 
             if (!animateTransition || bgCustomImg.classList.contains('hidden')) {
                 loadSlideWithFallback(bgCustomImg, slideItem, () => {
@@ -1177,7 +1276,7 @@
             }
         }
 
-        function startSlideshowLoop(items) {
+        function startSlideshowLoop(items, isRemoteDrive = false, skipSave = false) {
             stopSlideshow();
             if (!items || !items.length) return;
 
@@ -1191,6 +1290,10 @@
             bgVideoControls.classList.add('hidden');
 
             slideshowUrls = items;
+            if (isRemoteDrive) {
+                bgMode = 'gdrive';
+                bgPhotoDataUrl = '';
+            }
             gdriveSlideCount.textContent = `${slideshowUrls.length} slide${slideshowUrls.length > 1 ? 's' : ''}`;
             bgCustomWrapper.classList.remove('hidden');
             btnRemoveBg.classList.remove('hidden');
@@ -1203,10 +1306,13 @@
                     showSlide(currentSlideIndex + 1, true);
                 }, intervalMs);
             }
-            triggerBlueConfetti(0.8);
+            if (!skipSave) {
+                triggerBlueConfetti(0.8);
+                schedulePersistState();
+            }
         }
 
-        async function handleStartGoogleDriveSlideshow() {
+        async function handleStartGoogleDriveSlideshow(skipSave = false) {
             const rawText = gdriveLinksInput.value || '';
             const tokens = rawText.split(/[\s,]+/).map(s => s.trim()).filter(Boolean);
             if (!tokens.length) {
@@ -1244,7 +1350,7 @@
                     return;
                 }
 
-                startSlideshowLoop(resolvedItems);
+                startSlideshowLoop(resolvedItems, true, skipSave);
             } finally {
                 btnStartGdriveSlideshow.disabled = false;
                 btnStartGdriveSlideshow.innerHTML = `<i class="fa-solid fa-images"></i><span>Start Slideshow</span>`;
@@ -1252,7 +1358,7 @@
         }
 
         if (btnStartGdriveSlideshow) {
-            btnStartGdriveSlideshow.addEventListener('click', handleStartGoogleDriveSlideshow);
+            btnStartGdriveSlideshow.addEventListener('click', () => handleStartGoogleDriveSlideshow(false));
         }
 
         if (localSlideshowUpload) {
@@ -1263,7 +1369,7 @@
                     type: 'local',
                     candidates: [URL.createObjectURL(file)]
                 }));
-                startSlideshowLoop(localItems);
+                startSlideshowLoop(localItems, false, true);
             });
         }
 
@@ -1288,6 +1394,7 @@
                         showSlide(currentSlideIndex + 1, true);
                     }, intervalMs);
                 }
+                schedulePersistState();
             });
         }
 
@@ -1320,116 +1427,189 @@
             if (!hasLogo1 && !hasLogo2) {
                 dualLogoContainer.classList.add('hidden');
                 dualLogoDivider.classList.add('hidden');
+                dualLogoInner.classList.remove('single-logo-active');
             } else {
                 dualLogoContainer.classList.remove('hidden');
                 if (hasLogo1 && hasLogo2) {
                     dualLogoDivider.classList.remove('hidden');
+                    dualLogoInner.classList.remove('single-logo-active');
                 } else {
                     dualLogoDivider.classList.add('hidden');
+                    dualLogoInner.classList.add('single-logo-active');
                 }
             }
         }
 
-        function handleLogoUpload(file, slot) {
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(event) {
-                const dataUrl = event.target.result;
-                if (slot === 1) {
-                    hasLogo1 = true;
-                    logo1Img.src = dataUrl;
-                    logo1Preview.src = dataUrl;
-                    logo1Preview.classList.remove('hidden');
-                    logo1Empty.classList.add('hidden');
-                    logo1Wrapper.classList.remove('hidden');
-                    btnRemoveLogo1.classList.remove('hidden');
-                } else {
-                    hasLogo2 = true;
-                    logo2Img.src = dataUrl;
-                    logo2Preview.src = dataUrl;
-                    logo2Preview.classList.remove('hidden');
-                    logo2Empty.classList.add('hidden');
-                    logo2Wrapper.classList.remove('hidden');
-                    btnRemoveLogo2.classList.remove('hidden');
+        // Compress uploaded images so they sync cleanly to remote JSON servers & localStorage
+        function compressImageFile(file, maxDim = 1400, quality = 0.82) {
+            return new Promise((resolve) => {
+                if (file.type === 'image/svg+xml') {
+                    const r = new FileReader();
+                    r.onload = (ev) => resolve(ev.target.result);
+                    r.readAsDataURL(file);
+                    return;
                 }
-                updateDualLogoLayout();
-                triggerBlueConfetti(0.75);
-            };
-            reader.readAsDataURL(file);
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxDim || h > maxDim) {
+                            if (w > h) {
+                                h = Math.round((h * maxDim) / w);
+                                w = maxDim;
+                            } else {
+                                w = Math.round((w * maxDim) / h);
+                                h = maxDim;
+                            }
+                        }
+                        const offscreen = document.createElement('canvas');
+                        offscreen.width = w;
+                        offscreen.height = h;
+                        const oCtx = offscreen.getContext('2d');
+                        oCtx.drawImage(img, 0, 0, w, h);
+                        const outMime = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+                        resolve(offscreen.toDataURL(outMime, quality));
+                    };
+                    img.onerror = () => resolve(ev.target.result);
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function applyLogoDataUrl(slot, dataUrl, skipSave = false) {
+            if (slot === 1) {
+                logo1DataUrl = dataUrl || '';
+                hasLogo1 = Boolean(dataUrl);
+                logo1Img.src = dataUrl || '';
+                logo1Preview.src = dataUrl || '';
+                logo1Preview.classList.toggle('hidden', !hasLogo1);
+                logo1Empty.classList.toggle('hidden', hasLogo1);
+                logo1Wrapper.classList.toggle('hidden', !hasLogo1);
+                btnRemoveLogo1.classList.toggle('hidden', !hasLogo1);
+            } else {
+                logo2DataUrl = dataUrl || '';
+                hasLogo2 = Boolean(dataUrl);
+                logo2Img.src = dataUrl || '';
+                logo2Preview.src = dataUrl || '';
+                logo2Preview.classList.toggle('hidden', !hasLogo2);
+                logo2Empty.classList.toggle('hidden', hasLogo2);
+                logo2Wrapper.classList.toggle('hidden', !hasLogo2);
+                btnRemoveLogo2.classList.toggle('hidden', !hasLogo2);
+            }
+            updateDualLogoLayout();
+            if (!skipSave) schedulePersistState();
+        }
+
+        async function handleLogoUpload(file, slot) {
+            if (!file) return;
+            const optimizedDataUrl = await compressImageFile(file, 700, 0.85);
+            applyLogoDataUrl(slot, optimizedDataUrl, false);
+            triggerBlueConfetti(0.75);
         }
 
         logo1Upload.addEventListener('change', (e) => handleLogoUpload(e.target.files[0], 1));
         logo2Upload.addEventListener('change', (e) => handleLogoUpload(e.target.files[0], 2));
 
         btnRemoveLogo1.addEventListener('click', () => {
-            hasLogo1 = false;
-            logo1Img.src = '';
-            logo1Preview.src = '';
-            logo1Preview.classList.add('hidden');
-            logo1Empty.classList.remove('hidden');
-            logo1Wrapper.classList.add('hidden');
-            btnRemoveLogo1.classList.add('hidden');
             logo1Upload.value = '';
-            updateDualLogoLayout();
+            applyLogoDataUrl(1, '', false);
         });
 
         btnRemoveLogo2.addEventListener('click', () => {
-            hasLogo2 = false;
-            logo2Img.src = '';
-            logo2Preview.src = '';
-            logo2Preview.classList.add('hidden');
-            logo2Empty.classList.remove('hidden');
-            logo2Wrapper.classList.add('hidden');
-            btnRemoveLogo2.classList.add('hidden');
             logo2Upload.value = '';
-            updateDualLogoLayout();
+            applyLogoDataUrl(2, '', false);
         });
 
-        // Independent logo scaling sliders
-        logo1SizeSlider.addEventListener('input', (e) => {
-            const val = e.target.value;
-            logo1SizeVal.textContent = `${val}px`;
-            logo1Img.style.height = `${val}px`;
-        });
+        function applyLogoSize(slot, val, skipSave = false) {
+            const num = parseInt(val, 10) || 110;
+            if (slot === 1) {
+                logo1Size = num;
+                logo1SizeSlider.value = num;
+                logo1SizeVal.textContent = `${num}px`;
+                document.documentElement.style.setProperty('--logo1-h', `${num}px`);
+            } else {
+                logo2Size = num;
+                logo2SizeSlider.value = num;
+                logo2SizeVal.textContent = `${num}px`;
+                document.documentElement.style.setProperty('--logo2-h', `${num}px`);
+            }
+            if (!skipSave) schedulePersistState();
+        }
 
-        logo2SizeSlider.addEventListener('input', (e) => {
-            const val = e.target.value;
-            logo2SizeVal.textContent = `${val}px`;
-            logo2Img.style.height = `${val}px`;
-        });
+        logo1SizeSlider.addEventListener('input', (e) => applyLogoSize(1, e.target.value, false));
+        logo2SizeSlider.addEventListener('input', (e) => applyLogoSize(2, e.target.value, false));
 
-        // Independent logo color tint buttons
+        function applyLogoColor(slot, colorKey, skipSave = false) {
+            const filterVal = logoColorFilters[colorKey] || 'none';
+            const targetImg = slot === '1' ? logo1Img : logo2Img;
+            const targetPreview = slot === '1' ? logo1Preview : logo2Preview;
+            const siblingSelector = slot === '1' ? '#logo-1-colors button' : '#logo-2-colors button';
+            const activeBorder = slot === '1' ? 'border-sky-400' : 'border-cyan-400';
+
+            if (slot === '1') logo1ColorKey = colorKey;
+            else logo2ColorKey = colorKey;
+
+            targetImg.style.filter = filterVal;
+            targetPreview.style.filter = filterVal;
+
+            document.querySelectorAll(siblingSelector).forEach((b) => {
+                const isSelected = b.dataset.color === colorKey;
+                b.classList.toggle('border-2', isSelected);
+                b.classList.toggle(activeBorder, isSelected);
+                b.classList.toggle('scale-110', isSelected);
+                b.classList.toggle('border', !isSelected);
+                b.classList.toggle('border-slate-600', !isSelected);
+            });
+            if (!skipSave) schedulePersistState();
+        }
+
         logoColorButtons.forEach((btn) => {
             btn.addEventListener('click', () => {
-                const slot = btn.dataset.slot;
-                const colorKey = btn.dataset.color;
-                const filterVal = logoColorFilters[colorKey] || 'none';
-                const targetImg = slot === '1' ? logo1Img : logo2Img;
-                const targetPreview = slot === '1' ? logo1Preview : logo2Preview;
-                const siblingSelector = slot === '1' ? '#logo-1-colors button' : '#logo-2-colors button';
-                const activeBorder = slot === '1' ? 'border-sky-400' : 'border-cyan-400';
-
-                targetImg.style.filter = filterVal;
-                targetPreview.style.filter = filterVal;
-
-                document.querySelectorAll(siblingSelector).forEach((b) => {
-                    b.classList.remove('border-2', 'border-sky-400', 'border-cyan-400', 'scale-110');
-                    b.classList.add('border', 'border-slate-600');
-                });
-                btn.classList.remove('border', 'border-slate-600');
-                btn.classList.add('border-2', activeBorder, 'scale-110');
+                applyLogoColor(btn.dataset.slot, btn.dataset.color, false);
             });
         });
 
+        function applyBackgroundPhotoDataUrl(dataUrl, skipSave = false) {
+            stopSlideshow();
+            if (currentBgVideoUrl) {
+                URL.revokeObjectURL(currentBgVideoUrl);
+                currentBgVideoUrl = null;
+            }
+            bgCustomVideo.pause();
+            bgCustomVideo.src = '';
+            bgCustomVideo.classList.add('hidden');
+            bgVideoControls.classList.add('hidden');
+
+            if (dataUrl) {
+                bgMode = 'photo';
+                bgPhotoDataUrl = dataUrl;
+                bgCustomImg.src = dataUrl;
+                bgCustomImg.style.opacity = '1';
+                bgCustomImg.classList.remove('hidden');
+                bgCustomWrapper.classList.remove('hidden');
+                btnRemoveBg.classList.remove('hidden');
+            } else {
+                bgMode = 'default';
+                bgPhotoDataUrl = '';
+                bgCustomImg.src = '';
+                bgCustomImg.classList.add('hidden');
+                bgCustomWrapper.classList.add('hidden');
+                btnRemoveBg.classList.add('hidden');
+            }
+            if (!skipSave) schedulePersistState();
+        }
+
         // Full-Screen Background Upload (Photo or Video) & Dimmer
         if (bgUpload) {
-            bgUpload.addEventListener('change', (e) => {
+            bgUpload.addEventListener('change', async (e) => {
                 const file = e.target.files[0];
                 if (!file) return;
 
                 stopSlideshow();
 
-                // Clean up previous video object URL if any
                 if (currentBgVideoUrl) {
                     URL.revokeObjectURL(currentBgVideoUrl);
                     currentBgVideoUrl = null;
@@ -1451,29 +1631,17 @@
                     bgVideoControls.classList.remove('hidden');
                     bgMuteIcon.className = 'fa-solid fa-volume-xmark';
                     bgMuteText.textContent = 'Unmute';
-                    resetBackgroundTransform();
+                    resetBackgroundTransform(true);
                     triggerBlueConfetti(0.75);
                 } else {
-                    const reader = new FileReader();
-                    reader.onload = function(event) {
-                        bgCustomVideo.pause();
-                        bgCustomVideo.src = '';
-                        bgCustomVideo.classList.add('hidden');
-                        bgVideoControls.classList.add('hidden');
-
-                        bgCustomImg.src = event.target.result;
-                        bgCustomImg.classList.remove('hidden');
-                        bgCustomWrapper.classList.remove('hidden');
-                        btnRemoveBg.classList.remove('hidden');
-                        resetBackgroundTransform();
-                        triggerBlueConfetti(0.75);
-                    };
-                    reader.readAsDataURL(file);
+                    const compressedBg = await compressImageFile(file, 1600, 0.8);
+                    applyBackgroundPhotoDataUrl(compressedBg, false);
+                    resetBackgroundTransform(true);
+                    triggerBlueConfetti(0.75);
                 }
             });
         }
 
-        // Enforce infinite seamless video playback across all browsers & tab switches
         if (bgCustomVideo) {
             bgCustomVideo.addEventListener('ended', () => {
                 bgCustomVideo.currentTime = 0;
@@ -1508,37 +1676,30 @@
 
         if (btnRemoveBg) {
             btnRemoveBg.addEventListener('click', () => {
-                stopSlideshow();
-                if (currentBgVideoUrl) {
-                    URL.revokeObjectURL(currentBgVideoUrl);
-                    currentBgVideoUrl = null;
-                }
-                bgCustomVideo.pause();
-                bgCustomVideo.src = '';
-                bgCustomVideo.classList.add('hidden');
-                bgVideoControls.classList.add('hidden');
-
-                bgCustomImg.src = '';
-                bgCustomImg.classList.add('hidden');
-                bgCustomWrapper.classList.add('hidden');
-                btnRemoveBg.classList.add('hidden');
                 if (bgUpload) bgUpload.value = '';
-                resetBackgroundTransform();
+                applyBackgroundPhotoDataUrl('', false);
+                resetBackgroundTransform(true);
             });
         }
 
+        function applyOverlayDimmer(val, skipSave = false) {
+            bgDimmerValue = parseInt(val, 10);
+            if (isNaN(bgDimmerValue)) bgDimmerValue = 60;
+            overlaySlider.value = bgDimmerValue;
+            overlayVal.textContent = `${bgDimmerValue}%`;
+            bgOverlay.style.backgroundColor = `rgba(2, 6, 23, ${bgDimmerValue / 100})`;
+            if (!skipSave) schedulePersistState();
+        }
+
         if (overlaySlider) {
-            overlaySlider.addEventListener('input', (e) => {
-                const val = e.target.value;
-                overlayVal.textContent = `${val}%`;
-                bgOverlay.style.backgroundColor = `rgba(2, 6, 23, ${val / 100})`;
-            });
+            overlaySlider.addEventListener('input', (e) => applyOverlayDimmer(e.target.value, false));
         }
 
         if (bgScaleSlider) {
             bgScaleSlider.addEventListener('input', (e) => {
                 bgScale = parseInt(e.target.value, 10);
                 updateBackgroundTransform();
+                schedulePersistState();
             });
         }
 
@@ -1546,6 +1707,7 @@
             bgPosXSlider.addEventListener('input', (e) => {
                 bgPosX = parseInt(e.target.value, 10);
                 updateBackgroundTransform();
+                schedulePersistState();
             });
         }
 
@@ -1553,16 +1715,255 @@
             bgPosYSlider.addEventListener('input', (e) => {
                 bgPosY = parseInt(e.target.value, 10);
                 updateBackgroundTransform();
+                schedulePersistState();
             });
         }
 
         if (btnResetBgTransform) {
-            btnResetBgTransform.addEventListener('click', resetBackgroundTransform);
+            btnResetBgTransform.addEventListener('click', () => resetBackgroundTransform(false));
         }
 
         /**
          * ============================================================================
-         * 6. INTERACTIVE BUTTONS & WINDOW INITIALIZATION
+         * 6. SERVER-SIDE & HYBRID OFFLINE-FIRST PERSISTENCE ENGINE
+         * ============================================================================
+         */
+        const LOCAL_STORAGE_KEY = 'gili_ny2027_countdown_state_v1';
+        const SERVER_CFG_KEY = 'gili_ny2027_server_cfg_v1';
+
+        const serverEndpointInput = document.getElementById('server-endpoint-input');
+        const serverHeaderNameInput = document.getElementById('server-header-name-input');
+        const serverApiKeyInput = document.getElementById('server-api-key-input');
+        const serverSyncBadge = document.getElementById('server-sync-badge');
+        const btnPushServer = document.getElementById('btn-push-server');
+        const btnPullServer = document.getElementById('btn-pull-server');
+
+        let persistDebounceTimer = null;
+
+        function setSyncBadge(text, tone = 'neutral') {
+            if (!serverSyncBadge) return;
+            serverSyncBadge.textContent = text;
+            serverSyncBadge.className = 'text-[10px] font-mono-num px-2 py-0.5 rounded-full border ';
+            if (tone === 'ok') {
+                serverSyncBadge.className += 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40';
+            } else if (tone === 'syncing') {
+                serverSyncBadge.className += 'bg-sky-500/20 text-sky-300 border-sky-400/40';
+            } else if (tone === 'warn') {
+                serverSyncBadge.className += 'bg-amber-500/20 text-amber-300 border-amber-400/40';
+            } else {
+                serverSyncBadge.className += 'bg-slate-800 text-slate-300 border-slate-700';
+            }
+        }
+
+        function getServerConfig() {
+            try {
+                const raw = localStorage.getItem(SERVER_CFG_KEY);
+                return raw ? JSON.parse(raw) : { endpoint: '', headerName: 'X-Master-Key', apiKey: '' };
+            } catch (e) {
+                return { endpoint: '', headerName: 'X-Master-Key', apiKey: '' };
+            }
+        }
+
+        function saveServerConfigFromInputs() {
+            const cfg = {
+                endpoint: (serverEndpointInput.value || '').trim(),
+                headerName: (serverHeaderNameInput.value || 'X-Master-Key').trim(),
+                apiKey: (serverApiKeyInput.value || '').trim()
+            };
+            try {
+                localStorage.setItem(SERVER_CFG_KEY, JSON.stringify(cfg));
+            } catch (e) {}
+            return cfg;
+        }
+
+        function serializeAppState() {
+            return {
+                version: 1,
+                updatedAt: new Date().toISOString(),
+                logo1DataUrl,
+                logo2DataUrl,
+                logo1Size,
+                logo2Size,
+                logo1ColorKey,
+                logo2ColorKey,
+                bgMode,
+                bgPhotoDataUrl,
+                gdriveLinks: gdriveLinksInput ? gdriveLinksInput.value : '',
+                slideshowInterval: slideshowIntervalSelect ? slideshowIntervalSelect.value : '5000',
+                bgDimmerValue,
+                bgScale,
+                bgPosX,
+                bgPosY,
+                isContinuousFxEnabled
+            };
+        }
+
+        async function hydrateAppState(state, fromRemote = false) {
+            if (!state || typeof state !== 'object') return;
+
+            if (typeof state.logo1Size === 'number') applyLogoSize(1, state.logo1Size, true);
+            if (typeof state.logo2Size === 'number') applyLogoSize(2, state.logo2Size, true);
+            if (state.logo1ColorKey) applyLogoColor('1', state.logo1ColorKey, true);
+            if (state.logo2ColorKey) applyLogoColor('2', state.logo2ColorKey, true);
+
+            applyLogoDataUrl(1, state.logo1DataUrl || '', true);
+            applyLogoDataUrl(2, state.logo2DataUrl || '', true);
+
+            if (typeof state.bgDimmerValue === 'number') applyOverlayDimmer(state.bgDimmerValue, true);
+
+            if (typeof state.bgScale === 'number') {
+                bgScale = state.bgScale;
+                if (bgScaleSlider) bgScaleSlider.value = bgScale;
+            }
+            if (typeof state.bgPosX === 'number') {
+                bgPosX = state.bgPosX;
+                if (bgPosXSlider) bgPosXSlider.value = bgPosX;
+            }
+            if (typeof state.bgPosY === 'number') {
+                bgPosY = state.bgPosY;
+                if (bgPosYSlider) bgPosYSlider.value = bgPosY;
+            }
+            updateBackgroundTransform();
+
+            if (gdriveLinksInput && typeof state.gdriveLinks === 'string') {
+                gdriveLinksInput.value = state.gdriveLinks;
+            }
+            if (slideshowIntervalSelect && state.slideshowInterval) {
+                slideshowIntervalSelect.value = String(state.slideshowInterval);
+            }
+
+            if (state.bgMode === 'gdrive' && state.gdriveLinks) {
+                await handleStartGoogleDriveSlideshow(true);
+            } else if (state.bgMode === 'photo' && state.bgPhotoDataUrl) {
+                applyBackgroundPhotoDataUrl(state.bgPhotoDataUrl, true);
+            } else {
+                applyBackgroundPhotoDataUrl('', true);
+            }
+
+            if (typeof state.isContinuousFxEnabled === 'boolean') {
+                isContinuousFxEnabled = state.isContinuousFxEnabled;
+                if (toggleFxText) {
+                    toggleFxText.textContent = isContinuousFxEnabled
+                        ? 'Continuous Fireworks & Confetti: ON'
+                        : 'Continuous Fireworks & Confetti: OFF';
+                }
+            }
+
+            if (fromRemote) {
+                try {
+                    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state));
+                } catch (e) {}
+            }
+        }
+
+        async function pushStateToServer(manual = false) {
+            const state = serializeAppState();
+            try {
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+
+            const cfg = saveServerConfigFromInputs();
+            if (!cfg.endpoint) {
+                setSyncBadge(manual ? 'Enter Server URL first' : 'Saved Locally', manual ? 'warn' : 'neutral');
+                return;
+            }
+
+            setSyncBadge('Syncing to Server...', 'syncing');
+            try {
+                const headers = { 'Content-Type': 'application/json' };
+                if (cfg.apiKey && cfg.headerName) {
+                    headers[cfg.headerName] = cfg.apiKey;
+                }
+                const response = await fetchWithTimeout(cfg.endpoint, {
+                    method: 'PUT',
+                    headers,
+                    body: JSON.stringify(state)
+                }, 10000);
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                setSyncBadge('Synced to Server', 'ok');
+            } catch (err) {
+                setSyncBadge('Server Sync Failed (Cached)', 'warn');
+            }
+        }
+
+        async function pullStateFromServer(manual = false) {
+            const cfg = saveServerConfigFromInputs();
+            if (!cfg.endpoint) {
+                if (manual) setSyncBadge('Enter Server URL first', 'warn');
+                return false;
+            }
+
+            setSyncBadge('Loading from Server...', 'syncing');
+            try {
+                const headers = {};
+                if (cfg.apiKey && cfg.headerName) {
+                    headers[cfg.headerName] = cfg.apiKey;
+                }
+                const response = await fetchWithTimeout(cfg.endpoint, {
+                    method: 'GET',
+                    headers
+                }, 10000);
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                const json = await response.json();
+                // Support both direct JSON objects and JSONBin.io { record: { ... } } wrappers
+                const remoteState = (json && json.record && typeof json.record === 'object') ? json.record : json;
+                await hydrateAppState(remoteState, true);
+                setSyncBadge('Loaded from Server', 'ok');
+                return true;
+            } catch (err) {
+                setSyncBadge('Offline / Local Cache', 'warn');
+                return false;
+            }
+        }
+
+        function schedulePersistState() {
+            const state = serializeAppState();
+            try {
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+
+            if (persistDebounceTimer) clearTimeout(persistDebounceTimer);
+            persistDebounceTimer = setTimeout(() => {
+                pushStateToServer(false);
+            }, 1200);
+        }
+
+        if (btnPushServer) {
+            btnPushServer.addEventListener('click', () => pushStateToServer(true));
+        }
+        if (btnPullServer) {
+            btnPullServer.addEventListener('click', () => pullStateFromServer(true));
+        }
+
+        async function initPersistedState() {
+            const cfg = getServerConfig();
+            if (serverEndpointInput) serverEndpointInput.value = cfg.endpoint || '';
+            if (serverHeaderNameInput) serverHeaderNameInput.value = cfg.headerName || 'X-Master-Key';
+            if (serverApiKeyInput) serverApiKeyInput.value = cfg.apiKey || '';
+
+            // 1. Hydrate immediately from local cache for instant zero-flicker startup
+            try {
+                const cachedRaw = localStorage.getItem(LOCAL_STORAGE_KEY);
+                if (cachedRaw) {
+                    await hydrateAppState(JSON.parse(cachedRaw), false);
+                }
+            } catch (e) {}
+
+            // 2. If a server endpoint is configured, pull latest authoritative state
+            if (cfg.endpoint) {
+                await pullStateFromServer(false);
+            }
+        }
+
+        /**
+         * ============================================================================
+         * 7. INTERACTIVE BUTTONS & WINDOW INITIALIZATION
          * ============================================================================
          */
         const btnSimulate = document.getElementById('btn-simulate');
@@ -1591,6 +1992,7 @@
                 toggleFxText.textContent = isContinuousFxEnabled
                     ? 'Continuous Fireworks & Confetti: ON'
                     : 'Continuous Fireworks & Confetti: OFF';
+                schedulePersistState();
             });
         }
 
@@ -1609,7 +2011,6 @@
             });
         }
 
-        // Interactive click/tap anywhere on the screen to launch fireworks & confetti
         document.addEventListener('click', (e) => {
             if (e.target.closest('#settings-modal') || e.target.closest('header') || e.target.closest('button') || e.target.closest('label')) {
                 return;
@@ -1622,9 +2023,10 @@
             spawnConfettiBurst(x, y, 25);
         });
 
-        // Keyboard shortcuts: 'F' for Fireworks, 'C' for Confetti
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'f' || e.key === 'F') {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeSettingsModal();
+            } else if (e.key === 'f' || e.key === 'F') {
                 launchRandomFirework(true);
             } else if (e.key === 'c' || e.key === 'C') {
                 triggerBlueConfetti(1.1);
@@ -1632,10 +2034,10 @@
             }
         });
 
-        // Start live countdown, confetti, fireworks, and animation loop on window load
-        window.onload = function() {
+        window.onload = async function() {
             resizeCanvas();
             initContinuousConfetti();
+            await initPersistedState();
             updateCountdown();
             if (countdownIntervalId) clearInterval(countdownIntervalId);
             countdownIntervalId = setInterval(updateCountdown, 250);
