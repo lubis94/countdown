@@ -84,6 +84,7 @@
         <div class="ocean-orb absolute bottom-[-10%] right-[-10%] w-[55vw] h-[55vw] rounded-full bg-blue-700/20 blur-[130px] pointer-events-none" style="animation-delay: 4s;"></div>
         <div class="ocean-orb absolute top-[35%] left-[30%] w-[40vw] h-[40vw] rounded-full bg-cyan-500/10 blur-[100px] pointer-events-none" style="animation-delay: 2s;"></div>
     </div>
+
     <!-- Custom Background Media Container (Photo, Video, or Google Drive Slideshow) -->
     <div id="bg-custom-wrapper" class="fixed inset-0 z-0 hidden overflow-hidden">
         <img id="bg-custom-img" src="" alt="Custom Background" style="transform: translate(0%, 0%) scale(1); transform-origin: center center;" class="hidden w-full h-full object-cover object-center transition-opacity duration-700 will-change-transform">
@@ -100,7 +101,6 @@
 
     <!-- Header & Gili Trawangan Time Info -->
     <header class="relative z-20 w-full max-w-6xl mx-auto px-4 pt-6 pb-2 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <!-- Discreet Settings Button & Location Badge -->
         <div class="flex items-center gap-2.5">
             <button id="btn-open-settings" type="button" title="Settings & Customization" class="glass-panel w-10 h-10 rounded-full flex items-center justify-center text-sky-300/75 hover:text-white hover:border-sky-400/50 transition shadow-lg cursor-pointer active:scale-95">
                 <i class="fa-solid fa-gear text-sm"></i>
@@ -116,7 +116,6 @@
             </div>
         </div>
 
-        <!-- Live WITA Clock -->
         <div class="glass-panel px-4 py-2 rounded-full flex items-center gap-2 text-sm text-slate-200 shadow-lg">
             <i class="fa-regular fa-clock text-sky-400"></i>
             <span class="text-slate-400 hidden md:inline">Gili Local Time:</span>
@@ -124,49 +123,46 @@
         </div>
     </header>
         
-<!-- Logo Bar di Bagian Atas (di bawah Header, di atas Main) -->
-<div class="relative z-30 w-full max-w-5xl mx-auto px-3 -mt-2 sm:-mt-4 pb-1 flex justify-center shrink-0">
-  <div id="dual-logo-container" class="hidden animate-float w-full">
-    <div class="flex flex-nowrap items-center justify-center gap-3 sm:gap-8 w-full">
-      <!-- Logo 1 Slot -->
-      <div id="logo-1-wrapper" class="hidden transition-all duration-300 flex items-center justify-center shrink-0">
-        <img
-          id="logo-1-img"
-          src=""
-          alt="Event Logo 1"
-          class="h-10 sm:h-16 md:h-[88px] w-auto max-w-[38vw] sm:max-w-[260px] object-contain transition-all duration-300 drop-shadow-[0_0_20px_rgba(56,189,248,0.45)]"
-        />
-      </div>
+    <!-- Logo Bar di Bagian Atas (animate-float terpisah dari transform posisi X/Y) -->
+    <div class="relative z-30 w-full max-w-5xl mx-auto px-3 -mt-2 sm:-mt-4 pb-1 flex justify-center shrink-0">
+        <div id="dual-logo-container" class="hidden w-full">
+            <div class="animate-float flex flex-nowrap items-center justify-center gap-3 sm:gap-8 w-full">
+                <!-- Logo 1 Slot -->
+                <div id="logo-1-wrapper" class="hidden transition-all duration-150 flex items-center justify-center shrink-0 will-change-transform">
+                    <img
+                        id="logo-1-img"
+                        src=""
+                        alt="Event Logo 1"
+                        class="h-10 sm:h-16 md:h-[88px] w-auto max-w-[38vw] sm:max-w-[260px] object-contain transition-all duration-150 drop-shadow-[0_0_20px_rgba(56,189,248,0.45)]"
+                    />
+                </div>
 
-      <!-- Subtle Divider -->
-      <div
-        id="dual-logo-divider"
-        class="hidden h-7 sm:h-12 md:h-16 w-[1px] shrink-0 bg-gradient-to-b from-transparent via-sky-400/50 to-transparent"
-      ></div>
+                <!-- Subtle Divider -->
+                <div
+                    id="dual-logo-divider"
+                    class="hidden h-7 sm:h-12 md:h-16 w-[1px] shrink-0 bg-gradient-to-b from-transparent via-sky-400/50 to-transparent"
+                ></div>
 
-      <!-- Logo 2 Slot -->
-      <div id="logo-2-wrapper" class="hidden transition-all duration-300 flex items-center justify-center shrink-0">
-        <img
-          id="logo-2-img"
-          src=""
-          alt="Event Logo 2"
-          class="h-10 sm:h-16 md:h-[88px] w-auto max-w-[38vw] sm:max-w-[260px] object-contain transition-all duration-300 drop-shadow-[0_0_20px_rgba(56,189,248,0.45)]"
-        />
-      </div>
+                <!-- Logo 2 Slot -->
+                <div id="logo-2-wrapper" class="hidden transition-all duration-150 flex items-center justify-center shrink-0 will-change-transform">
+                    <img
+                        id="logo-2-img"
+                        src=""
+                        alt="Event Logo 2"
+                        class="h-10 sm:h-16 md:h-[88px] w-auto max-w-[38vw] sm:max-w-[260px] object-contain transition-all duration-150 drop-shadow-[0_0_20px_rgba(56,189,248,0.45)]"
+                    />
+                </div>
+            </div>
+        </div>
     </div>
-  </div>
-</div>
     
-    <!-- Main Content (Positioned at the bottom so background photos stay clearly visible) -->
-   <main class="relative z-20 mt-auto flex-grow flex flex-col items-center justify-end px-4 pt-4 pb-6 sm:pb-8 text-center max-w-5xl mx-auto w-full">
-
-        <!-- Subtitle Badge -->
+    <!-- Main Content -->
+    <main class="relative z-20 mt-auto flex-grow flex flex-col items-center justify-end px-4 pt-4 pb-6 sm:pb-8 text-center max-w-5xl mx-auto w-full">
         <div id="subtitle-badge" class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-semibold uppercase tracking-widest mb-2.5 backdrop-blur-md">
             <i class="fa-solid fa-sparkles text-cyan-300"></i>
             <span>Counting Down to Midnight</span>
         </div>
 
-        <!-- Main Title -->
         <h1 id="main-title" class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white mb-2 glow-cyan leading-tight">
             New Year <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-400 to-blue-500">2027</span>
         </h1>
@@ -177,22 +173,18 @@
 
         <!-- Countdown Cards Grid -->
         <div id="countdown-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 w-full max-w-3xl">
-            <!-- Days -->
             <div class="glass-panel glow-box rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 flex flex-col items-center justify-center transform transition hover:scale-105 duration-300">
                 <span id="days" class="font-mono-num text-3xl sm:text-5xl md:text-6xl font-extrabold text-white glow-cyan">00</span>
                 <span class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-sky-400 mt-1.5">Days</span>
             </div>
-            <!-- Hours -->
             <div class="glass-panel glow-box rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 flex flex-col items-center justify-center transform transition hover:scale-105 duration-300">
                 <span id="hours" class="font-mono-num text-3xl sm:text-5xl md:text-6xl font-extrabold text-white glow-cyan">00</span>
                 <span class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-sky-400 mt-1.5">Hours</span>
             </div>
-            <!-- Minutes -->
             <div class="glass-panel glow-box rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 flex flex-col items-center justify-center transform transition hover:scale-105 duration-300">
                 <span id="minutes" class="font-mono-num text-3xl sm:text-5xl md:text-6xl font-extrabold text-white glow-cyan">00</span>
                 <span class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-sky-400 mt-1.5">Minutes</span>
             </div>
-            <!-- Seconds -->
             <div class="glass-panel glow-box rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 flex flex-col items-center justify-center transform transition hover:scale-105 duration-300 relative overflow-hidden">
                 <div class="absolute inset-0 bg-sky-500/10 animate-pulse pointer-events-none"></div>
                 <span id="seconds" class="font-mono-num text-3xl sm:text-5xl md:text-6xl font-extrabold text-cyan-300 glow-cyan">00</span>
@@ -200,7 +192,7 @@
             </div>
         </div>
 
-        <!-- Celebration Banner (Shown at 2027 or Simulation Mode) -->
+        <!-- Celebration Banner -->
         <div id="celebration-banner" class="hidden w-full max-w-3xl glass-panel glow-box rounded-3xl p-5 sm:p-8 border-2 border-cyan-400/50 bg-gradient-to-b from-sky-900/60 to-blue-950/80 transform transition-all duration-500">
             <div class="text-cyan-300 text-2xl sm:text-3xl mb-2">
                 <i class="fa-solid fa-champagne-glasses mx-2 animate-bounce"></i>
@@ -213,7 +205,6 @@
                 Gili Trawangan • Wishing you a year filled with joy, peace, and new island adventures!
             </p>
         </div>
-
     </main>
 
     <!-- Settings & Customization Modal -->
@@ -227,13 +218,15 @@
                 <i class="fa-solid fa-sliders text-sky-400"></i>
                 <span>Display & Effects Settings</span>
             </h3>
-            <p class="text-xs text-slate-300 mb-5">Upload up to two logos, customize the full-screen background, simulate 2027, and control visual effects.</p>
+            <p class="text-xs text-slate-300 mb-5">Upload up to two logos, adjust logo X/Y position & scale, customize background, and control effects.</p>
 
             <!-- Section 1: Dual Logos Upload & Customization -->
             <div class="mb-5 pb-5 border-b border-sky-500/20">
                 <div class="flex items-center justify-between mb-2.5">
                     <label class="block text-xs font-semibold uppercase tracking-wider text-sky-300">Logos (Up to 2)</label>
-                    <span class="text-[11px] text-slate-400">PNG, SVG, JPG, WebP</span>
+                    <button id="btn-reset-logos-pos" type="button" class="text-[11px] text-sky-300 hover:text-white underline cursor-pointer">
+                        Reset Logo Pos
+                    </button>
                 </div>
 
                 <div class="grid grid-cols-2 gap-3 mb-3.5">
@@ -256,13 +249,31 @@
                                 <i class="fa-solid fa-trash-can"></i>
                             </button>
                         </div>
-                        <!-- Logo 1 Scale & Color Controls -->
+
                         <div class="w-full text-left pt-2 border-t border-slate-800/80">
                             <div class="flex justify-between text-[10px] text-slate-300 mb-1">
                                 <span>Scale</span>
-                                <span id="logo-1-size-val" class="font-mono-num text-sky-300">110px</span>
+                                <span id="logo-1-size-val" class="font-mono-num text-sky-300">88px</span>
                             </div>
-                            <input id="logo-1-size-slider" type="range" min="50" max="320" value="110" class="w-full mb-2">
+                            <input id="logo-1-size-slider" type="range" min="40" max="240" value="88" class="w-full mb-2">
+
+                            <div class="grid grid-cols-2 gap-1.5 mb-2">
+                                <div>
+                                    <div class="flex justify-between text-[9px] text-slate-300 mb-0.5">
+                                        <span>Pos X</span>
+                                        <span id="logo-1-x-val" class="font-mono-num text-sky-300">0px</span>
+                                    </div>
+                                    <input id="logo-1-x-slider" type="range" min="-400" max="400" value="0" class="w-full">
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[9px] text-slate-300 mb-0.5">
+                                        <span>Pos Y</span>
+                                        <span id="logo-1-y-val" class="font-mono-num text-sky-300">0px</span>
+                                    </div>
+                                    <input id="logo-1-y-slider" type="range" min="-150" max="400" value="0" class="w-full">
+                                </div>
+                            </div>
+
                             <span class="block text-[10px] text-slate-300 mb-1">Color Tint</span>
                             <div id="logo-1-colors" class="flex items-center justify-between gap-1">
                                 <button type="button" data-slot="1" data-color="original" title="Original Color" class="w-5 h-5 rounded-full border-2 border-sky-400 bg-gradient-to-tr from-slate-700 via-sky-400 to-amber-300 cursor-pointer transition transform scale-110"></button>
@@ -293,13 +304,31 @@
                                 <i class="fa-solid fa-trash-can"></i>
                             </button>
                         </div>
-                        <!-- Logo 2 Scale & Color Controls -->
+
                         <div class="w-full text-left pt-2 border-t border-slate-800/80">
                             <div class="flex justify-between text-[10px] text-slate-300 mb-1">
                                 <span>Scale</span>
-                                <span id="logo-2-size-val" class="font-mono-num text-cyan-300">110px</span>
+                                <span id="logo-2-size-val" class="font-mono-num text-cyan-300">88px</span>
                             </div>
-                            <input id="logo-2-size-slider" type="range" min="50" max="320" value="110" class="w-full mb-2">
+                            <input id="logo-2-size-slider" type="range" min="40" max="240" value="88" class="w-full mb-2">
+
+                            <div class="grid grid-cols-2 gap-1.5 mb-2">
+                                <div>
+                                    <div class="flex justify-between text-[9px] text-slate-300 mb-0.5">
+                                        <span>Pos X</span>
+                                        <span id="logo-2-x-val" class="font-mono-num text-cyan-300">0px</span>
+                                    </div>
+                                    <input id="logo-2-x-slider" type="range" min="-400" max="400" value="0" class="w-full">
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[9px] text-slate-300 mb-0.5">
+                                        <span>Pos Y</span>
+                                        <span id="logo-2-y-val" class="font-mono-num text-cyan-300">0px</span>
+                                    </div>
+                                    <input id="logo-2-y-slider" type="range" min="-150" max="400" value="0" class="w-full">
+                                </div>
+                            </div>
+
                             <span class="block text-[10px] text-slate-300 mb-1">Color Tint</span>
                             <div id="logo-2-colors" class="flex items-center justify-between gap-1">
                                 <button type="button" data-slot="2" data-color="original" title="Original Color" class="w-5 h-5 rounded-full border-2 border-cyan-400 bg-gradient-to-tr from-slate-700 via-sky-400 to-amber-300 cursor-pointer transition transform scale-110"></button>
@@ -335,10 +364,7 @@
                             </span>
                             <span id="gdrive-slide-count" class="text-[10px] font-mono-num text-slate-400">0 slides</span>
                         </div>
-                        <p class="text-[10px] text-slate-400 mb-2 leading-relaxed">
-                            Paste public Google Drive <strong>photo links</strong> (one per line) OR a <strong>shared Google Drive folder link</strong> (set to <em>"Anyone with the link"</em>).
-                        </p>
-                        <textarea id="gdrive-links-input" rows="3" placeholder="Paste Google Drive photo links or folder link here...&#10;https://drive.google.com/file/d/FILE_ID/view?usp=sharing&#10;https://drive.google.com/drive/folders/FOLDER_ID?usp=sharing" class="w-full p-2 rounded-xl bg-slate-950/80 border border-slate-700/80 focus:border-sky-400 focus:outline-none text-[11px] text-sky-100 placeholder-slate-600 font-mono-num mb-2 resize-none"></textarea>
+                        <textarea id="gdrive-links-input" rows="3" placeholder="Paste Google Drive photo links or folder link here..." class="w-full p-2 rounded-xl bg-slate-950/80 border border-slate-700/80 focus:border-sky-400 focus:outline-none text-[11px] text-sky-100 placeholder-slate-600 font-mono-num mb-2 resize-none"></textarea>
                         
                         <div class="flex items-center justify-between gap-2 mb-2">
                             <div class="flex items-center gap-1.5 text-[11px] text-slate-300">
@@ -356,7 +382,6 @@
                             </button>
                         </div>
 
-                        <!-- Local Multi-Photo Slideshow Alternative -->
                         <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
                             <span class="text-[10px] text-slate-400">Or select multiple photos from device:</span>
                             <label for="local-slideshow-upload" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-sky-500/30 text-sky-200 text-[10px] font-semibold cursor-pointer transition flex items-center gap-1">
@@ -366,7 +391,6 @@
                             </label>
                         </div>
 
-                        <!-- Active Slideshow Status Bar -->
                         <div id="gdrive-status-bar" class="hidden mt-2 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px]">
                             <span id="gdrive-status-text" class="text-emerald-300 flex items-center gap-1.5">
                                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -383,7 +407,7 @@
                         </div>
                     </div>
 
-                    <!-- Video Audio Controls (Shown only when a video is active) -->
+                    <!-- Video Audio Controls -->
                     <div id="bg-video-controls" class="hidden mt-2 flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900/70 border border-sky-500/25">
                         <span class="text-[11px] text-sky-200 flex items-center gap-1.5">
                             <i class="fa-solid fa-video text-cyan-400"></i>
@@ -405,7 +429,6 @@
                         <input id="overlay-slider" type="range" min="0" max="85" value="60" class="w-full">
                     </div>
 
-                    <!-- Background Scale & Position Controls -->
                     <div id="bg-transform-controls" class="pt-2 border-t border-slate-800/80 space-y-2">
                         <div class="flex items-center justify-between">
                             <span class="text-[11px] font-semibold text-sky-300">Scale & Position</span>
@@ -467,7 +490,6 @@
                 </div>
             </div>
 
-            <!-- Modal Done Button -->
             <div class="flex justify-end">
                 <button id="btn-done-modal" type="button" class="w-full px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold transition shadow-lg shadow-sky-500/25 cursor-pointer">
                     Done
@@ -477,12 +499,7 @@
     </div>
 
     <script>
-        /**
-         * ============================================================================
-         * 1. GILI TRAWANGAN TIMEZONE CONFIGURATION (WITA / UTC+8)
-         * ============================================================================
-         */
-        // Target: January 1, 2027 at 00:00:00 WITA (UTC+08:00)
+        // 1. GILI TRAWANGAN TIMEZONE CONFIGURATION (WITA / UTC+8)
         const TARGET_DATE_STR = "2027-01-01T00:00:00+08:00";
         const targetTimestamp = new Date(TARGET_DATE_STR).getTime();
 
@@ -503,12 +520,10 @@
         const elMainDesc = document.getElementById('main-desc');
         const elSubtitleBadge = document.getElementById('subtitle-badge');
 
-        // Format 2-digit number (e.g. 09)
         function padZero(num) {
             return String(Math.max(0, Math.floor(num))).padStart(2, '0');
         }
 
-        // Update realtime WITA clock (Asia/Makassar)
         function updateWitaClock() {
             try {
                 const now = new Date();
@@ -519,10 +534,8 @@
                     second: '2-digit',
                     hour12: false
                 });
-                const timeString = formatter.format(now);
-                elLiveClock.textContent = `${timeString} WITA`;
+                elLiveClock.textContent = `${formatter.format(now)} WITA`;
             } catch (e) {
-                // Fallback manual UTC+8 calculation
                 const now = new Date();
                 const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
                 const wita = new Date(utc + (3600000 * 8));
@@ -530,46 +543,29 @@
             }
         }
 
-        // Main live countdown tick loop
         function updateCountdown() {
             updateWitaClock();
-
             if (isSimulationMode) return;
 
-            const now = Date.now();
-            const distance = targetTimestamp - now;
-
+            const distance = targetTimestamp - Date.now();
             if (distance <= 0) {
                 elDays.textContent = "00";
                 elHours.textContent = "00";
                 elMinutes.textContent = "00";
                 elSeconds.textContent = "00";
-
-                if (!isCelebrationActive) {
-                    startNewYearCelebration();
-                }
+                if (!isCelebrationActive) startNewYearCelebration();
                 return;
             }
 
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-            elDays.textContent = padZero(days);
-            elHours.textContent = padZero(hours);
-            elMinutes.textContent = padZero(minutes);
-            elSeconds.textContent = padZero(seconds);
+            elDays.textContent = padZero(Math.floor(distance / (1000 * 60 * 60 * 24)));
+            elHours.textContent = padZero(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)));
+            elMinutes.textContent = padZero(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)));
+            elSeconds.textContent = padZero(Math.floor((distance % (1000 * 60)) / 1000));
         }
 
-        /**
-         * ============================================================================
-         * 2. NEW YEAR 2027 CELEBRATION MODE
-         * ============================================================================
-         */
+        // 2. CELEBRATION MODE
         function startNewYearCelebration() {
             isCelebrationActive = true;
-            
             elCountdownGrid.classList.add('hidden');
             elCelebrationBanner.classList.remove('hidden');
             elSubtitleBadge.innerHTML = `<i class="fa-solid fa-star text-cyan-300"></i> <span>HAPPY NEW YEAR 2027 • GILI TRAWANGAN</span>`;
@@ -581,7 +577,6 @@
             for (let i = 0; i < 8; i++) {
                 setTimeout(() => launchRandomFirework(true), i * 250);
             }
-
             startContinuousFireworksLoop();
         }
 
@@ -597,23 +592,15 @@
             updateCountdown();
         }
 
-        /**
-         * ============================================================================
-         * 3. CONTINUOUS SPINNING 3D CONFETTI ENGINE
-         * ============================================================================
-         */
+        // 3. SPINNING 3D CONFETTI ENGINE
         const confettiCanvas = document.getElementById('confetti-canvas');
         const cCtx = confettiCanvas.getContext('2d');
         const blueThemeColors = ['#38bdf8', '#0ea5e9', '#0284c7', '#7dd3fc', '#bae6fd', '#e0f2fe', '#ffffff', '#fde047'];
-
         let spinningConfettiPieces = [];
         const BASE_CONFETTI_COUNT = 85;
 
         class SpinningConfetti {
-            constructor(x, y, isBurst = false) {
-                this.reset(x, y, isBurst);
-            }
-
+            constructor(x, y, isBurst = false) { this.reset(x, y, isBurst); }
             reset(x = null, y = null, isBurst = false) {
                 this.x = x !== null ? x : Math.random() * cw;
                 this.y = y !== null ? y : -20 - Math.random() * ch;
@@ -621,7 +608,6 @@
                 this.h = 4 + Math.random() * 5;
                 this.color = blueThemeColors[Math.floor(Math.random() * blueThemeColors.length)];
                 this.shape = Math.random() < 0.7 ? 'rect' : 'circle';
-
                 if (isBurst) {
                     const angle = Math.random() * Math.PI * 2;
                     const speed = 3 + Math.random() * 7;
@@ -633,8 +619,6 @@
                     this.vy = 1.2 + Math.random() * 1.8;
                     this.isBurst = false;
                 }
-
-                // 3D tumbling & spinning parameters
                 this.angleZ = Math.random() * Math.PI * 2;
                 this.spinZ = (Math.random() - 0.5) * 0.16;
                 this.flipPhase = Math.random() * Math.PI * 2;
@@ -643,28 +627,21 @@
                 this.swaySpeed = 0.02 + Math.random() * 0.03;
                 this.alpha = 0.85 + Math.random() * 0.15;
             }
-
             update() {
                 this.swayPhase += this.swaySpeed;
                 this.angleZ += this.spinZ;
                 this.flipPhase += this.flipSpeed;
-
                 if (this.isBurst) {
                     this.vx *= 0.96;
                     this.vy += 0.12;
                     if (this.vy > 2.2) this.isBurst = false;
                 }
-
                 this.x += this.vx + Math.sin(this.swayPhase) * 0.8;
                 this.y += this.vy;
-
-                if (this.y > ch + 25) {
-                    this.reset(Math.random() * cw, -15, false);
-                }
+                if (this.y > ch + 25) this.reset(Math.random() * cw, -15, false);
                 if (this.x > cw + 25) this.x = -20;
                 if (this.x < -25) this.x = cw + 20;
             }
-
             draw() {
                 cCtx.save();
                 cCtx.translate(this.x, this.y);
@@ -673,10 +650,8 @@
                 cCtx.scale(1, Math.abs(scaleY) < 0.12 ? 0.12 : scaleY);
                 cCtx.globalAlpha = this.alpha;
                 cCtx.fillStyle = this.color;
-
-                if (this.shape === 'rect') {
-                    cCtx.fillRect(-this.w / 2, -this.h / 2, this.w, this.h);
-                } else {
+                if (this.shape === 'rect') cCtx.fillRect(-this.w / 2, -this.h / 2, this.w, this.h);
+                else {
                     cCtx.beginPath();
                     cCtx.arc(0, 0, this.w * 0.45, 0, Math.PI * 2);
                     cCtx.fill();
@@ -694,9 +669,7 @@
 
         function spawnConfettiBurst(x, y, count = 35) {
             for (let i = 0; i < count; i++) {
-                if (spinningConfettiPieces.length > 260) {
-                    spinningConfettiPieces.shift();
-                }
+                if (spinningConfettiPieces.length > 260) spinningConfettiPieces.shift();
                 spinningConfettiPieces.push(new SpinningConfetti(x, y, true));
             }
         }
@@ -714,11 +687,7 @@
             });
         }
 
-        /**
-         * ============================================================================
-         * 4. SWIRLING PINWHEEL & SPINNING FIREWORKS ENGINE
-         * ============================================================================
-         */
+        // 4. FIREWORKS ENGINE
         const canvas = document.getElementById('fireworks-canvas');
         const ctx = canvas.getContext('2d');
         let cw = window.innerWidth;
@@ -737,54 +706,37 @@
 
         let fireworks = [];
         let particles = [];
-
         const fireworkHues = [195, 205, 215, 225, 185, 240, 45];
 
         class Firework {
             constructor(sx, sy, tx, ty, isSwirl = true) {
-                this.x = sx;
-                this.y = sy;
-                this.sx = sx;
-                this.sy = sy;
-                this.tx = tx;
-                this.ty = ty;
+                this.x = sx; this.y = sy; this.sx = sx; this.sy = sy; this.tx = tx; this.ty = ty;
                 this.isSwirl = isSwirl;
                 this.distanceToTarget = Math.hypot(tx - sx, ty - sy);
                 this.distanceTraveled = 0;
-                this.coordinates = [];
-                this.coordinateCount = 4;
-                while (this.coordinateCount--) {
-                    this.coordinates.push([this.x, this.y]);
-                }
+                this.coordinates = [[this.x, this.y], [this.x, this.y], [this.x, this.y], [this.x, this.y]];
                 this.angle = Math.atan2(ty - sy, tx - sx);
-                this.speed = 3.2;
-                this.acceleration = 1.045;
+                this.speed = 3.2; this.acceleration = 1.045;
                 this.brightness = Math.random() * 20 + 60;
                 this.hue = fireworkHues[Math.floor(Math.random() * fireworkHues.length)];
                 this.spinPhase = Math.random() * Math.PI * 2;
             }
-
             update(index) {
                 this.coordinates.pop();
                 this.coordinates.unshift([this.x, this.y]);
-
                 this.speed *= this.acceleration;
                 this.spinPhase += 0.22;
                 const wobble = Math.sin(this.spinPhase) * 1.4;
                 const vx = Math.cos(this.angle) * this.speed + Math.cos(this.angle + Math.PI / 2) * wobble;
                 const vy = Math.sin(this.angle) * this.speed + Math.sin(this.angle + Math.PI / 2) * wobble;
-
                 this.distanceTraveled = Math.hypot(this.x + vx - this.sx, this.y + vy - this.sy);
-
                 if (this.distanceTraveled >= this.distanceToTarget) {
                     createParticles(this.tx, this.ty, this.hue, this.isSwirl);
                     fireworks.splice(index, 1);
                 } else {
-                    this.x += vx;
-                    this.y += vy;
+                    this.x += vx; this.y += vy;
                 }
             }
-
             draw() {
                 ctx.beginPath();
                 ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]);
@@ -797,25 +749,17 @@
 
         class Particle {
             constructor(x, y, hue, isSwirl = false, armAngle = 0, radialSpeed = 0) {
-                this.x = x;
-                this.y = y;
-                this.coordinates = [];
-                this.coordinateCount = 6;
-                while (this.coordinateCount--) {
-                    this.coordinates.push([this.x, this.y]);
-                }
+                this.x = x; this.y = y;
+                this.coordinates = Array.from({ length: 6 }, () => [x, y]);
                 this.isSwirl = isSwirl;
                 this.angle = isSwirl ? armAngle : Math.random() * Math.PI * 2;
                 this.speed = isSwirl ? radialSpeed : Math.random() * 8 + 1.5;
                 this.spinRate = isSwirl ? 0.045 : (Math.random() - 0.5) * 0.025;
-                this.friction = 0.955;
-                this.gravity = 0.55;
+                this.friction = 0.955; this.gravity = 0.55;
                 this.hue = hue + (Math.random() * 20 - 10);
                 this.brightness = Math.random() * 25 + 60;
-                this.alpha = 1;
-                this.decay = Math.random() * 0.015 + 0.012;
+                this.alpha = 1; this.decay = Math.random() * 0.015 + 0.012;
             }
-
             update(index) {
                 this.coordinates.pop();
                 this.coordinates.unshift([this.x, this.y]);
@@ -824,12 +768,8 @@
                 this.x += Math.cos(this.angle) * this.speed;
                 this.y += Math.sin(this.angle) * this.speed + this.gravity;
                 this.alpha -= this.decay;
-
-                if (this.alpha <= this.decay) {
-                    particles.splice(index, 1);
-                }
+                if (this.alpha <= this.decay) particles.splice(index, 1);
             }
-
             draw() {
                 ctx.beginPath();
                 ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]);
@@ -842,74 +782,46 @@
 
         function createParticles(x, y, hue, isSwirl = true) {
             if (isSwirl) {
-                const arms = 6;
-                const particlesPerArm = 13;
+                const arms = 6, particlesPerArm = 13;
                 for (let a = 0; a < arms; a++) {
                     const baseAngle = (Math.PI * 2 / arms) * a;
                     for (let p = 0; p < particlesPerArm; p++) {
-                        const speed = 1.5 + (p / particlesPerArm) * 7.5;
-                        const angleOffset = p * 0.08;
-                        particles.push(new Particle(x, y, hue, true, baseAngle + angleOffset, speed));
+                        particles.push(new Particle(x, y, hue, true, baseAngle + p * 0.08, 1.5 + (p / particlesPerArm) * 7.5));
                     }
                 }
             } else {
-                let particleCount = 65;
-                while (particleCount--) {
-                    particles.push(new Particle(x, y, hue, false));
-                }
+                for (let i = 0; i < 65; i++) particles.push(new Particle(x, y, hue, false));
             }
         }
 
         function launchRandomFirework(forceBurst = false) {
             const startX = cw * (0.15 + Math.random() * 0.7);
-            const startY = ch;
             const targetX = cw * (0.1 + Math.random() * 0.8);
             const targetY = ch * (0.12 + Math.random() * 0.42);
             const useSwirl = Math.random() < 0.75;
-            fireworks.push(new Firework(startX, startY, targetX, targetY, useSwirl));
-
-            if (forceBurst) {
-                const hue = fireworkHues[Math.floor(Math.random() * fireworkHues.length)];
-                createParticles(targetX, targetY, hue, useSwirl);
-            }
+            fireworks.push(new Firework(startX, ch, targetX, targetY, useSwirl));
+            if (forceBurst) createParticles(targetX, targetY, fireworkHues[Math.floor(Math.random() * fireworkHues.length)], useSwirl);
         }
 
         function startContinuousFireworksLoop() {
-            if (continuousFireworkTimer) {
-                clearInterval(continuousFireworkTimer);
-            }
-            const intervalMs = isCelebrationActive ? 550 : 1250;
+            if (continuousFireworkTimer) clearInterval(continuousFireworkTimer);
             continuousFireworkTimer = setInterval(() => {
                 if (!isContinuousFxEnabled) return;
                 launchRandomFirework(false);
-                if (isCelebrationActive && Math.random() < 0.6) {
-                    launchRandomFirework(false);
-                }
-            }, intervalMs);
+                if (isCelebrationActive && Math.random() < 0.6) launchRandomFirework(false);
+            }, isCelebrationActive ? 550 : 1250);
         }
 
         function animateLoop() {
             requestAnimationFrame(animateLoop);
-
-            // Render Fireworks Trail
             ctx.globalCompositeOperation = 'destination-out';
             ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
             ctx.fillRect(0, 0, cw, ch);
             ctx.globalCompositeOperation = 'lighter';
 
-            let i = fireworks.length;
-            while (i--) {
-                fireworks[i].draw();
-                fireworks[i].update(i);
-            }
+            for (let i = fireworks.length - 1; i >= 0; i--) { fireworks[i].draw(); fireworks[i].update(i); }
+            for (let j = particles.length - 1; j >= 0; j--) { particles[j].draw(); particles[j].update(j); }
 
-            let j = particles.length;
-            while (j--) {
-                particles[j].draw();
-                particles[j].update(j);
-            }
-
-            // Render Continuous Spinning 3D Confetti
             cCtx.clearRect(0, 0, cw, ch);
             if (isContinuousFxEnabled) {
                 for (let k = 0; k < spinningConfettiPieces.length; k++) {
@@ -919,17 +831,15 @@
             }
         }
 
-        /**
-         * ============================================================================
-         * 5. DUAL LOGO & FULL-SCREEN BACKGROUND UPLOAD CONTROLS
-         * ============================================================================
-         */
+        // 5. DUAL LOGO & BACKGROUND CONTROLS
+        const LOGO_PREFS_KEY = 'gili_ny2027_logo_prefs_v1';
+
         const modal = document.getElementById('settings-modal');
         const btnOpenSettings = document.getElementById('btn-open-settings');
         const btnCloseModal = document.getElementById('btn-close-modal');
         const btnDoneModal = document.getElementById('btn-done-modal');
+        const btnResetLogosPos = document.getElementById('btn-reset-logos-pos');
 
-        // Dual logo elements
         const dualLogoContainer = document.getElementById('dual-logo-container');
         const dualLogoDivider = document.getElementById('dual-logo-divider');
 
@@ -941,6 +851,10 @@
         const btnRemoveLogo1 = document.getElementById('btn-remove-logo-1');
         const logo1SizeSlider = document.getElementById('logo-1-size-slider');
         const logo1SizeVal = document.getElementById('logo-1-size-val');
+        const logo1XSlider = document.getElementById('logo-1-x-slider');
+        const logo1YSlider = document.getElementById('logo-1-y-slider');
+        const logo1XVal = document.getElementById('logo-1-x-val');
+        const logo1YVal = document.getElementById('logo-1-y-val');
 
         const logo2Wrapper = document.getElementById('logo-2-wrapper');
         const logo2Img = document.getElementById('logo-2-img');
@@ -950,10 +864,12 @@
         const btnRemoveLogo2 = document.getElementById('btn-remove-logo-2');
         const logo2SizeSlider = document.getElementById('logo-2-size-slider');
         const logo2SizeVal = document.getElementById('logo-2-size-val');
+        const logo2XSlider = document.getElementById('logo-2-x-slider');
+        const logo2YSlider = document.getElementById('logo-2-y-slider');
+        const logo2XVal = document.getElementById('logo-2-x-val');
+        const logo2YVal = document.getElementById('logo-2-y-val');
 
-        const logoFrameRadios = document.querySelectorAll('input[name="logo-frame-style"]');
         const logoColorButtons = document.querySelectorAll('#logo-1-colors button, #logo-2-colors button');
-
         const logoColorFilters = {
             original: 'none',
             white: 'brightness(0) invert(1)',
@@ -962,7 +878,150 @@
             gold: 'brightness(0) invert(1) sepia(1) saturate(420%) hue-rotate(5deg) brightness(108%)'
         };
 
-        // Background elements
+        let logoState = {
+            1: { has: false, size: 88, x: 0, y: 0, color: 'original' },
+            2: { has: false, size: 88, x: 0, y: 0, color: 'original' }
+        };
+
+        function saveLogoPrefs() {
+            try {
+                localStorage.setItem(LOGO_PREFS_KEY, JSON.stringify({
+                    1: { size: logoState[1].size, x: logoState[1].x, y: logoState[1].y, color: logoState[1].color },
+                    2: { size: logoState[2].size, x: logoState[2].x, y: logoState[2].y, color: logoState[2].color }
+                }));
+            } catch (_) {}
+        }
+
+        function applyLogoSlotVisuals(slot) {
+            const st = logoState[slot];
+            const wrapper = slot === 1 ? logo1Wrapper : logo2Wrapper;
+            const img = slot === 1 ? logo1Img : logo2Img;
+            const preview = slot === 1 ? logo1Preview : logo2Preview;
+            const sizeSlider = slot === 1 ? logo1SizeSlider : logo2SizeSlider;
+            const sizeVal = slot === 1 ? logo1SizeVal : logo2SizeVal;
+            const xSlider = slot === 1 ? logo1XSlider : logo2XSlider;
+            const ySlider = slot === 1 ? logo1YSlider : logo2YSlider;
+            const xVal = slot === 1 ? logo1XVal : logo2XVal;
+            const yVal = slot === 1 ? logo1YVal : logo2YVal;
+            const filterVal = logoColorFilters[st.color] || 'none';
+
+            wrapper.style.transform = `translate(${st.x}px, ${st.y}px)`;
+            img.style.height = `${st.size}px`;
+            img.style.filter = filterVal;
+            preview.style.filter = filterVal;
+
+            sizeSlider.value = st.size;
+            sizeVal.textContent = `${st.size}px`;
+            xSlider.value = st.x;
+            xVal.textContent = `${st.x}px`;
+            ySlider.value = st.y;
+            yVal.textContent = `${st.y}px`;
+
+            const siblingSelector = slot === 1 ? '#logo-1-colors button' : '#logo-2-colors button';
+            const activeBorder = slot === 1 ? 'border-sky-400' : 'border-cyan-400';
+            document.querySelectorAll(siblingSelector).forEach((b) => {
+                const isActive = b.dataset.color === st.color;
+                b.classList.toggle('border-2', isActive);
+                b.classList.toggle(activeBorder, isActive);
+                b.classList.toggle('scale-110', isActive);
+                b.classList.toggle('border', !isActive);
+                b.classList.toggle('border-slate-600', !isActive);
+            });
+        }
+
+        function loadLogoPrefs() {
+            try {
+                const raw = localStorage.getItem(LOGO_PREFS_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                [1, 2].forEach((slot) => {
+                    if (parsed[slot]) {
+                        logoState[slot].size = Number(parsed[slot].size) || 88;
+                        logoState[slot].x = Number(parsed[slot].x) || 0;
+                        logoState[slot].y = Number(parsed[slot].y) || 0;
+                        logoState[slot].color = parsed[slot].color || 'original';
+                        applyLogoSlotVisuals(slot);
+                    }
+                });
+            } catch (_) {}
+        }
+
+        function updateDualLogoLayout() {
+            const has1 = logoState[1].has;
+            const has2 = logoState[2].has;
+            dualLogoContainer.classList.toggle('hidden', !has1 && !has2);
+            dualLogoDivider.classList.toggle('hidden', !(has1 && has2));
+        }
+
+        function handleLogoUpload(file, slot) {
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const dataUrl = event.target.result;
+                logoState[slot].has = true;
+                if (slot === 1) {
+                    logo1Img.src = dataUrl; logo1Preview.src = dataUrl;
+                    logo1Preview.classList.remove('hidden'); logo1Empty.classList.add('hidden');
+                    logo1Wrapper.classList.remove('hidden'); btnRemoveLogo1.classList.remove('hidden');
+                } else {
+                    logo2Img.src = dataUrl; logo2Preview.src = dataUrl;
+                    logo2Preview.classList.remove('hidden'); logo2Empty.classList.add('hidden');
+                    logo2Wrapper.classList.remove('hidden'); btnRemoveLogo2.classList.remove('hidden');
+                }
+                applyLogoSlotVisuals(slot);
+                updateDualLogoLayout();
+                triggerBlueConfetti(0.75);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        logo1Upload.addEventListener('change', (e) => handleLogoUpload(e.target.files[0], 1));
+        logo2Upload.addEventListener('change', (e) => handleLogoUpload(e.target.files[0], 2));
+
+        btnRemoveLogo1.addEventListener('click', () => {
+            logoState[1].has = false;
+            logo1Img.src = ''; logo1Preview.src = '';
+            logo1Preview.classList.add('hidden'); logo1Empty.classList.remove('hidden');
+            logo1Wrapper.classList.add('hidden'); btnRemoveLogo1.classList.add('hidden');
+            logo1Upload.value = '';
+            updateDualLogoLayout();
+        });
+
+        btnRemoveLogo2.addEventListener('click', () => {
+            logoState[2].has = false;
+            logo2Img.src = ''; logo2Preview.src = '';
+            logo2Preview.classList.add('hidden'); logo2Empty.classList.remove('hidden');
+            logo2Wrapper.classList.add('hidden'); btnRemoveLogo2.classList.add('hidden');
+            logo2Upload.value = '';
+            updateDualLogoLayout();
+        });
+
+        logo1SizeSlider.addEventListener('input', (e) => { logoState[1].size = parseInt(e.target.value, 10); applyLogoSlotVisuals(1); saveLogoPrefs(); });
+        logo1XSlider.addEventListener('input', (e) => { logoState[1].x = parseInt(e.target.value, 10); applyLogoSlotVisuals(1); saveLogoPrefs(); });
+        logo1YSlider.addEventListener('input', (e) => { logoState[1].y = parseInt(e.target.value, 10); applyLogoSlotVisuals(1); saveLogoPrefs(); });
+
+        logo2SizeSlider.addEventListener('input', (e) => { logoState[2].size = parseInt(e.target.value, 10); applyLogoSlotVisuals(2); saveLogoPrefs(); });
+        logo2XSlider.addEventListener('input', (e) => { logoState[2].x = parseInt(e.target.value, 10); applyLogoSlotVisuals(2); saveLogoPrefs(); });
+        logo2YSlider.addEventListener('input', (e) => { logoState[2].y = parseInt(e.target.value, 10); applyLogoSlotVisuals(2); saveLogoPrefs(); });
+
+        btnResetLogosPos.addEventListener('click', () => {
+            logoState[1].x = 0; logoState[1].y = 0;
+            logoState[2].x = 0; logoState[2].y = 0;
+            applyLogoSlotVisuals(1);
+            applyLogoSlotVisuals(2);
+            saveLogoPrefs();
+        });
+
+        logoColorButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const slot = parseInt(btn.dataset.slot, 10);
+                logoState[slot].color = btn.dataset.color || 'original';
+                applyLogoSlotVisuals(slot);
+                saveLogoPrefs();
+            });
+        });
+
+        // Background & Slideshow
         const bgCustomWrapper = document.getElementById('bg-custom-wrapper');
         const bgCustomImg = document.getElementById('bg-custom-img');
         const bgSlideshowImgNext = document.getElementById('bg-slideshow-img-next');
@@ -977,7 +1036,6 @@
         const overlaySlider = document.getElementById('overlay-slider');
         const overlayVal = document.getElementById('overlay-val');
 
-        // Background transform & slideshow state
         const bgScaleSlider = document.getElementById('bg-scale-slider');
         const bgScaleVal = document.getElementById('bg-scale-val');
         const bgPosXSlider = document.getElementById('bg-pos-x-slider');
@@ -990,9 +1048,7 @@
         let slideshowUrls = [];
         let currentSlideIndex = 0;
         let slideshowTimerId = null;
-        let bgScale = 100;
-        let bgPosX = 0;
-        let bgPosY = 0;
+        let bgScale = 100, bgPosX = 0, bgPosY = 0;
 
         function updateBackgroundTransform() {
             const transformStr = `translate(${bgPosX}%, ${bgPosY}%) scale(${bgScale / 100})`;
@@ -1005,16 +1061,13 @@
         }
 
         function resetBackgroundTransform() {
-            bgScale = 100;
-            bgPosX = 0;
-            bgPosY = 0;
+            bgScale = 100; bgPosX = 0; bgPosY = 0;
             if (bgScaleSlider) bgScaleSlider.value = 100;
             if (bgPosXSlider) bgPosXSlider.value = 0;
             if (bgPosYSlider) bgPosYSlider.value = 0;
             updateBackgroundTransform();
         }
 
-        // Google Drive Slideshow elements
         const gdriveLinksInput = document.getElementById('gdrive-links-input');
         const gdriveSlideCount = document.getElementById('gdrive-slide-count');
         const slideshowIntervalSelect = document.getElementById('slideshow-interval-select');
@@ -1024,7 +1077,7 @@
         const gdriveStatusText = document.getElementById('gdrive-status-text');
         const btnPrevSlide = document.getElementById('btn-prev-slide');
         const btnNextSlide = document.getElementById('btn-next-slide');
-        // Build ranked candidate URLs for a Google Drive file ID so if one endpoint is blocked, the next loads automatically
+
         function buildGoogleDriveCandidates(fileId) {
             return [
                 `https://lh3.googleusercontent.com/d/${fileId}=w1920`,
@@ -1033,35 +1086,17 @@
             ];
         }
 
-        // Extract Google Drive File ID(s) or Folder ID from any Google Drive link format
         function parseGoogleDriveEntry(rawUrl) {
             const trimmed = rawUrl.trim();
             if (!trimmed) return null;
-
-            // Check if it's a Google Drive folder link (/drive/folders/FOLDER_ID or /folderview?id=FOLDER_ID)
             const folderMatch = trimmed.match(/\/folders\/([a-zA-Z0-9_-]+)/) || trimmed.match(/folderview\?id=([a-zA-Z0-9_-]+)/);
-            if (folderMatch && folderMatch[1]) {
-                return { type: 'folder', id: folderMatch[1] };
-            }
-
-            // Match /file/d/FILE_ID/, /d/FILE_ID/, ?id=FILE_ID, &id=FILE_ID, or lh3.googleusercontent.com/d/FILE_ID
-            const fileIdMatch =
-                trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) ||
-                trimmed.match(/\/d\/([a-zA-Z0-9_-]+)/) ||
-                trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-
-            if (fileIdMatch && fileIdMatch[1]) {
-                return { type: 'gdrive-file', candidates: buildGoogleDriveCandidates(fileIdMatch[1]) };
-            }
-
-            // Also accept any direct image URL
-            if (/^https?:\/\/.+/i.test(trimmed)) {
-                return { type: 'direct', candidates: [trimmed] };
-            }
+            if (folderMatch && folderMatch[1]) return { type: 'folder', id: folderMatch[1] };
+            const fileIdMatch = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || trimmed.match(/\/d\/([a-zA-Z0-9_-]+)/) || trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (fileIdMatch && fileIdMatch[1]) return { type: 'gdrive-file', candidates: buildGoogleDriveCandidates(fileIdMatch[1]) };
+            if (/^https?:\/\/.+/i.test(trimmed)) return { type: 'direct', candidates: [trimmed] };
             return null;
         }
 
-        // Helper to extract all Drive file IDs from embeddedfolderview HTML while ignoring the folder's own ID
         function extractDriveFileIdsFromHtml(html, folderId) {
             const idSet = new Set();
             const patterns = [
@@ -1069,82 +1104,50 @@
                 /\/file\/d\/([a-zA-Z0-9_-]{20,})/g,
                 /\/d\/([a-zA-Z0-9_-]{20,})/g,
                 /https:\/\/lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]{20,})/g,
-                /https:\/\/lh3\.googleusercontent\.com\/[^"'\s]+\/([a-zA-Z0-9_-]{25,})/g,
                 /thumbnail\?id=([a-zA-Z0-9_-]{20,})/g,
-                /uc\?export=view&(?:amp;)?id=([a-zA-Z0-9_-]{20,})/g,
-                /data-id="([a-zA-Z0-9_-]{20,})"/g,
-                /\["([a-zA-Z0-9_-]{25,45})"/g
+                /uc\?export=view&(?:amp;)?id=([a-zA-Z0-9_-]{20,})/g
             ];
             for (const regex of patterns) {
                 for (const match of html.matchAll(regex)) {
-                    const candidateId = match[1];
-                    if (candidateId && candidateId !== folderId && candidateId.length >= 25) {
-                        idSet.add(candidateId);
-                    }
+                    if (match[1] && match[1] !== folderId && match[1].length >= 25) idSet.add(match[1]);
                 }
             }
             return Array.from(idSet);
         }
 
-        // Helper with fetch timeout so slow proxies never stall the slideshow loader
         function fetchWithTimeout(url, options = {}, timeoutMs = 4500) {
             const controller = new AbortController();
             const timer = setTimeout(() => controller.abort(), timeoutMs);
-            return fetch(url, { ...options, signal: controller.signal })
-                .finally(() => clearTimeout(timer));
+            return fetch(url, { ...options, signal: controller.signal }).finally(() => clearTimeout(timer));
         }
 
-        // Fetch image file IDs from a public Google Drive folder via parallel CORS proxies
         async function fetchPublicFolderFileIds(folderId) {
             const targetUrls = [
                 `https://drive.google.com/embeddedfolderview?id=${folderId}#list`,
-                `https://drive.google.com/embeddedfolderview?id=${folderId}#grid`,
-                `https://drive.google.com/drive/folders/${folderId}`
+                `https://drive.google.com/embeddedfolderview?id=${folderId}#grid`
             ];
-
             const proxyBuilders = [
                 (u) => fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(u)}`).then(r => r.json()).then(d => d.contents || ''),
-                (u) => fetchWithTimeout(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}`).then(r => r.text()),
-                (u) => fetchWithTimeout(`https://corsproxy.io/?url=${encodeURIComponent(u)}`).then(r => r.text()),
-                (u) => fetchWithTimeout(`https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`).then(r => r.text())
+                (u) => fetchWithTimeout(`https://corsproxy.io/?url=${encodeURIComponent(u)}`).then(r => r.text())
             ];
-
             for (const targetUrl of targetUrls) {
-                const tasks = proxyBuilders.map(fn =>
-                    fn(targetUrl).then(html => {
-                        if (!html || typeof html !== 'string') throw new Error('Empty');
+                try {
+                    const fastestIds = await Promise.any(proxyBuilders.map(fn => fn(targetUrl).then(html => {
                         const ids = extractDriveFileIdsFromHtml(html, folderId);
                         if (!ids.length) throw new Error('No IDs');
                         return ids;
-                    })
-                );
-
-                try {
-                    const fastestIds = await Promise.any(tasks);
-                    if (fastestIds && fastestIds.length > 0) {
-                        return fastestIds.map(id => ({
-                            type: 'gdrive-file',
-                            candidates: buildGoogleDriveCandidates(id)
-                        }));
-                    }
-                } catch (err) {
-                    // Try next targetUrl format
-                }
+                    })));
+                    if (fastestIds.length) return fastestIds.map(id => ({ type: 'gdrive-file', candidates: buildGoogleDriveCandidates(id) }));
+                } catch (_) {}
             }
             return [];
         }
 
         function stopSlideshow() {
-            if (slideshowTimerId) {
-                clearInterval(slideshowTimerId);
-                slideshowTimerId = null;
-            }
-            slideshowUrls = [];
-            currentSlideIndex = 0;
-            bgSlideshowImgNext.classList.add('hidden');
-            bgSlideshowImgNext.style.opacity = '0';
-            gdriveStatusBar.classList.add('hidden');
-            gdriveSlideCount.textContent = '0 slides';
+            if (slideshowTimerId) { clearInterval(slideshowTimerId); slideshowTimerId = null; }
+            slideshowUrls = []; currentSlideIndex = 0;
+            bgSlideshowImgNext.classList.add('hidden'); bgSlideshowImgNext.style.opacity = '0';
+            gdriveStatusBar.classList.add('hidden'); gdriveSlideCount.textContent = '0 slides';
         }
 
         function loadSlideWithFallback(imgEl, slideItem, onSuccess) {
@@ -1153,13 +1156,9 @@
             imgEl.referrerPolicy = 'no-referrer';
             const tryNext = () => {
                 if (idx >= slideItem.candidates.length) return;
-                const url = slideItem.candidates[idx++];
                 imgEl.onerror = tryNext;
-                imgEl.onload = () => {
-                    imgEl.onerror = null;
-                    if (typeof onSuccess === 'function') onSuccess();
-                };
-                imgEl.src = url;
+                imgEl.onload = () => { imgEl.onerror = null; if (typeof onSuccess === 'function') onSuccess(); };
+                imgEl.src = slideItem.candidates[idx++];
             };
             tryNext();
         }
@@ -1168,27 +1167,19 @@
             if (!slideshowUrls.length) return;
             currentSlideIndex = (index + slideshowUrls.length) % slideshowUrls.length;
             const slideItem = slideshowUrls[currentSlideIndex];
-
             gdriveStatusBar.classList.remove('hidden');
             gdriveStatusText.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>Slide ${currentSlideIndex + 1} of ${slideshowUrls.length}</span>`;
 
             if (!animateTransition || bgCustomImg.classList.contains('hidden')) {
-                loadSlideWithFallback(bgCustomImg, slideItem, () => {
-                    bgCustomImg.classList.remove('hidden');
-                    bgCustomImg.style.opacity = '1';
-                });
+                loadSlideWithFallback(bgCustomImg, slideItem, () => { bgCustomImg.classList.remove('hidden'); bgCustomImg.style.opacity = '1'; });
             } else {
                 loadSlideWithFallback(bgSlideshowImgNext, slideItem, () => {
                     bgSlideshowImgNext.classList.remove('hidden');
-                    requestAnimationFrame(() => {
-                        bgSlideshowImgNext.style.opacity = '1';
-                    });
+                    requestAnimationFrame(() => { bgSlideshowImgNext.style.opacity = '1'; });
                     setTimeout(() => {
                         bgCustomImg.src = bgSlideshowImgNext.src;
                         bgSlideshowImgNext.style.opacity = '0';
-                        setTimeout(() => {
-                            bgSlideshowImgNext.classList.add('hidden');
-                        }, 700);
+                        setTimeout(() => bgSlideshowImgNext.classList.add('hidden'), 700);
                     }, 720);
                 });
             }
@@ -1197,391 +1188,106 @@
         function startSlideshowLoop(items) {
             stopSlideshow();
             if (!items || !items.length) return;
-
-            if (currentBgVideoUrl) {
-                URL.revokeObjectURL(currentBgVideoUrl);
-                currentBgVideoUrl = null;
-            }
-            bgCustomVideo.pause();
-            bgCustomVideo.src = '';
-            bgCustomVideo.classList.add('hidden');
-            bgVideoControls.classList.add('hidden');
-
+            if (currentBgVideoUrl) { URL.revokeObjectURL(currentBgVideoUrl); currentBgVideoUrl = null; }
+            bgCustomVideo.pause(); bgCustomVideo.src = ''; bgCustomVideo.classList.add('hidden'); bgVideoControls.classList.add('hidden');
             slideshowUrls = items;
             gdriveSlideCount.textContent = `${slideshowUrls.length} slide${slideshowUrls.length > 1 ? 's' : ''}`;
-            bgCustomWrapper.classList.remove('hidden');
-            btnRemoveBg.classList.remove('hidden');
-
+            bgCustomWrapper.classList.remove('hidden'); btnRemoveBg.classList.remove('hidden');
             showSlide(0, false);
-
             if (slideshowUrls.length > 1) {
                 const intervalMs = parseInt(slideshowIntervalSelect.value, 10) || 5000;
-                slideshowTimerId = setInterval(() => {
-                    showSlide(currentSlideIndex + 1, true);
-                }, intervalMs);
+                slideshowTimerId = setInterval(() => showSlide(currentSlideIndex + 1, true), intervalMs);
             }
             triggerBlueConfetti(0.8);
         }
 
-        async function handleStartGoogleDriveSlideshow() {
-            const rawText = gdriveLinksInput.value || '';
-            const tokens = rawText.split(/[\s,]+/).map(s => s.trim()).filter(Boolean);
-            if (!tokens.length) {
-                gdriveStatusBar.classList.remove('hidden');
-                gdriveStatusText.innerHTML = `<span class="text-amber-300"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Paste at least one Google Drive link first.</span>`;
-                return;
-            }
-
+        btnStartGdriveSlideshow.addEventListener('click', async () => {
+            const tokens = (gdriveLinksInput.value || '').split(/[\s,]+/).map(s => s.trim()).filter(Boolean);
+            if (!tokens.length) return;
             btnStartGdriveSlideshow.disabled = true;
             btnStartGdriveSlideshow.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Loading...</span>`;
-
             try {
-                const resolvedItems = [];
-                let hadFolderLink = false;
-
+                const resolved = [];
                 for (const token of tokens) {
                     const parsed = parseGoogleDriveEntry(token);
                     if (!parsed) continue;
-                    if (parsed.type === 'folder') {
-                        hadFolderLink = true;
-                        const folderFiles = await fetchPublicFolderFileIds(parsed.id);
-                        resolvedItems.push(...folderFiles);
-                    } else {
-                        resolvedItems.push(parsed);
-                    }
+                    if (parsed.type === 'folder') resolved.push(...await fetchPublicFolderFileIds(parsed.id));
+                    else resolved.push(parsed);
                 }
-
-                if (!resolvedItems.length) {
+                if (!resolved.length) {
                     gdriveStatusBar.classList.remove('hidden');
-                    if (hadFolderLink) {
-                        gdriveStatusText.innerHTML = `<span class="text-amber-300"><i class="fa-solid fa-circle-info mr-1"></i> Google blocked folder listing. Open the folder, select all photos → <strong>Copy links</strong>, and paste them above (or use <strong>Select Photos</strong>).</span>`;
-                    } else {
-                        gdriveStatusText.innerHTML = `<span class="text-rose-300"><i class="fa-solid fa-circle-exclamation mr-1"></i> Could not read Drive link. Set sharing to "Anyone with the link".</span>`;
-                    }
+                    gdriveStatusText.innerHTML = `<span class="text-rose-300">Could not read Drive link. Set sharing to "Anyone with the link".</span>`;
                     return;
                 }
-
-                startSlideshowLoop(resolvedItems);
+                startSlideshowLoop(resolved);
             } finally {
                 btnStartGdriveSlideshow.disabled = false;
                 btnStartGdriveSlideshow.innerHTML = `<i class="fa-solid fa-images"></i><span>Start Slideshow</span>`;
             }
-        }
+        });
 
-        if (btnStartGdriveSlideshow) {
-            btnStartGdriveSlideshow.addEventListener('click', handleStartGoogleDriveSlideshow);
-        }
+        localSlideshowUpload.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files || []);
+            if (files.length) startSlideshowLoop(files.map(file => ({ type: 'local', candidates: [URL.createObjectURL(file)] })));
+        });
 
-        if (localSlideshowUpload) {
-            localSlideshowUpload.addEventListener('change', (e) => {
-                const files = Array.from(e.target.files || []);
-                if (!files.length) return;
-                const localItems = files.map(file => ({
-                    type: 'local',
-                    candidates: [URL.createObjectURL(file)]
-                }));
-                startSlideshowLoop(localItems);
-            });
-        }
+        btnPrevSlide.addEventListener('click', () => { if (slideshowUrls.length) showSlide(currentSlideIndex - 1, true); });
+        btnNextSlide.addEventListener('click', () => { if (slideshowUrls.length) showSlide(currentSlideIndex + 1, true); });
 
-        if (btnPrevSlide) {
-            btnPrevSlide.addEventListener('click', () => {
-                if (slideshowUrls.length) showSlide(currentSlideIndex - 1, true);
-            });
-        }
+        btnOpenSettings.addEventListener('click', () => { modal.classList.remove('hidden'); modal.classList.add('flex'); });
+        const closeModal = () => { modal.classList.add('hidden'); modal.classList.remove('flex'); };
+        btnCloseModal.addEventListener('click', closeModal);
+        btnDoneModal.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 
-        if (btnNextSlide) {
-            btnNextSlide.addEventListener('click', () => {
-                if (slideshowUrls.length) showSlide(currentSlideIndex + 1, true);
-            });
-        }
-
-        if (slideshowIntervalSelect) {
-            slideshowIntervalSelect.addEventListener('change', () => {
-                if (slideshowUrls.length > 1) {
-                    if (slideshowTimerId) clearInterval(slideshowTimerId);
-                    const intervalMs = parseInt(slideshowIntervalSelect.value, 10) || 5000;
-                    slideshowTimerId = setInterval(() => {
-                        showSlide(currentSlideIndex + 1, true);
-                    }, intervalMs);
-                }
-            });
-        }
-
-        // Modal Open / Close Controls
-        if (btnOpenSettings) {
-            btnOpenSettings.addEventListener('click', () => {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            });
-        }
-
-        function closeSettingsModal() {
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        if (btnCloseModal) btnCloseModal.addEventListener('click', closeSettingsModal);
-        if (btnDoneModal) btnDoneModal.addEventListener('click', closeSettingsModal);
-        if (modal) {
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) closeSettingsModal();
-            });
-        }
-
-        // Dual Logo State & Handlers
-        let hasLogo1 = false;
-        let hasLogo2 = false;
-
-        function updateDualLogoLayout() {
-            if (!hasLogo1 && !hasLogo2) {
-                dualLogoContainer.classList.add('hidden');
-                dualLogoDivider.classList.add('hidden');
-            } else {
-                dualLogoContainer.classList.remove('hidden');
-                if (hasLogo1 && hasLogo2) {
-                    dualLogoDivider.classList.remove('hidden');
-                } else {
-                    dualLogoDivider.classList.add('hidden');
-                }
-            }
-        }
-
-        function handleLogoUpload(file, slot) {
+        bgUpload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
             if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(event) {
-                const dataUrl = event.target.result;
-                if (slot === 1) {
-                    hasLogo1 = true;
-                    logo1Img.src = dataUrl;
-                    logo1Preview.src = dataUrl;
-                    logo1Preview.classList.remove('hidden');
-                    logo1Empty.classList.add('hidden');
-                    logo1Wrapper.classList.remove('hidden');
-                    btnRemoveLogo1.classList.remove('hidden');
-                } else {
-                    hasLogo2 = true;
-                    logo2Img.src = dataUrl;
-                    logo2Preview.src = dataUrl;
-                    logo2Preview.classList.remove('hidden');
-                    logo2Empty.classList.add('hidden');
-                    logo2Wrapper.classList.remove('hidden');
-                    btnRemoveLogo2.classList.remove('hidden');
-                }
-                updateDualLogoLayout();
-                triggerBlueConfetti(0.75);
-            };
-            reader.readAsDataURL(file);
-        }
-
-        logo1Upload.addEventListener('change', (e) => handleLogoUpload(e.target.files[0], 1));
-        logo2Upload.addEventListener('change', (e) => handleLogoUpload(e.target.files[0], 2));
-
-        btnRemoveLogo1.addEventListener('click', () => {
-            hasLogo1 = false;
-            logo1Img.src = '';
-            logo1Preview.src = '';
-            logo1Preview.classList.add('hidden');
-            logo1Empty.classList.remove('hidden');
-            logo1Wrapper.classList.add('hidden');
-            btnRemoveLogo1.classList.add('hidden');
-            logo1Upload.value = '';
-            updateDualLogoLayout();
-        });
-
-        btnRemoveLogo2.addEventListener('click', () => {
-            hasLogo2 = false;
-            logo2Img.src = '';
-            logo2Preview.src = '';
-            logo2Preview.classList.add('hidden');
-            logo2Empty.classList.remove('hidden');
-            logo2Wrapper.classList.add('hidden');
-            btnRemoveLogo2.classList.add('hidden');
-            logo2Upload.value = '';
-            updateDualLogoLayout();
-        });
-
-        // Independent logo scaling sliders
-        logo1SizeSlider.addEventListener('input', (e) => {
-            const val = e.target.value;
-            logo1SizeVal.textContent = `${val}px`;
-            logo1Img.style.height = `${val}px`;
-        });
-
-        logo2SizeSlider.addEventListener('input', (e) => {
-            const val = e.target.value;
-            logo2SizeVal.textContent = `${val}px`;
-            logo2Img.style.height = `${val}px`;
-        });
-
-        // Independent logo color tint buttons
-        logoColorButtons.forEach((btn) => {
-            btn.addEventListener('click', () => {
-                const slot = btn.dataset.slot;
-                const colorKey = btn.dataset.color;
-                const filterVal = logoColorFilters[colorKey] || 'none';
-                const targetImg = slot === '1' ? logo1Img : logo2Img;
-                const targetPreview = slot === '1' ? logo1Preview : logo2Preview;
-                const siblingSelector = slot === '1' ? '#logo-1-colors button' : '#logo-2-colors button';
-                const activeBorder = slot === '1' ? 'border-sky-400' : 'border-cyan-400';
-
-                targetImg.style.filter = filterVal;
-                targetPreview.style.filter = filterVal;
-
-                document.querySelectorAll(siblingSelector).forEach((b) => {
-                    b.classList.remove('border-2', 'border-sky-400', 'border-cyan-400', 'scale-110');
-                    b.classList.add('border', 'border-slate-600');
-                });
-                btn.classList.remove('border', 'border-slate-600');
-                btn.classList.add('border-2', activeBorder, 'scale-110');
-            });
-        });
-
-        // Full-Screen Background Upload (Photo or Video) & Dimmer
-        if (bgUpload) {
-            bgUpload.addEventListener('change', (e) => {
-                const file = e.target.files[0];
-                if (!file) return;
-
-                stopSlideshow();
-
-                // Clean up previous video object URL if any
-                if (currentBgVideoUrl) {
-                    URL.revokeObjectURL(currentBgVideoUrl);
-                    currentBgVideoUrl = null;
-                }
-
-                if (file.type.startsWith('video/')) {
-                    currentBgVideoUrl = URL.createObjectURL(file);
-                    bgCustomImg.src = '';
-                    bgCustomImg.classList.add('hidden');
-
-                    bgCustomVideo.src = currentBgVideoUrl;
-                    bgCustomVideo.muted = true;
-                    bgCustomVideo.loop = true;
-                    bgCustomVideo.classList.remove('hidden');
-                    bgCustomVideo.play().catch(() => {});
-
-                    bgCustomWrapper.classList.remove('hidden');
-                    btnRemoveBg.classList.remove('hidden');
-                    bgVideoControls.classList.remove('hidden');
-                    bgMuteIcon.className = 'fa-solid fa-volume-xmark';
-                    bgMuteText.textContent = 'Unmute';
-                    resetBackgroundTransform();
-                    triggerBlueConfetti(0.75);
-                } else {
-                    const reader = new FileReader();
-                    reader.onload = function(event) {
-                        bgCustomVideo.pause();
-                        bgCustomVideo.src = '';
-                        bgCustomVideo.classList.add('hidden');
-                        bgVideoControls.classList.add('hidden');
-
-                        bgCustomImg.src = event.target.result;
-                        bgCustomImg.classList.remove('hidden');
-                        bgCustomWrapper.classList.remove('hidden');
-                        btnRemoveBg.classList.remove('hidden');
-                        resetBackgroundTransform();
-                        triggerBlueConfetti(0.75);
-                    };
-                    reader.readAsDataURL(file);
-                }
-            });
-        }
-
-        // Enforce infinite seamless video playback across all browsers & tab switches
-        if (bgCustomVideo) {
-            bgCustomVideo.addEventListener('ended', () => {
-                bgCustomVideo.currentTime = 0;
-                bgCustomVideo.play().catch(() => {});
-            });
-
-            bgCustomVideo.addEventListener('pause', () => {
-                if (currentBgVideoUrl && !bgCustomVideo.classList.contains('hidden')) {
-                    bgCustomVideo.play().catch(() => {});
-                }
-            });
-
-            document.addEventListener('visibilitychange', () => {
-                if (!document.hidden && currentBgVideoUrl && !bgCustomVideo.classList.contains('hidden')) {
-                    bgCustomVideo.play().catch(() => {});
-                }
-            });
-        }
-
-        if (btnToggleBgMute) {
-            btnToggleBgMute.addEventListener('click', () => {
-                bgCustomVideo.muted = !bgCustomVideo.muted;
-                if (bgCustomVideo.muted) {
-                    bgMuteIcon.className = 'fa-solid fa-volume-xmark';
-                    bgMuteText.textContent = 'Unmute';
-                } else {
-                    bgMuteIcon.className = 'fa-solid fa-volume-high';
-                    bgMuteText.textContent = 'Mute';
-                }
-            });
-        }
-
-        if (btnRemoveBg) {
-            btnRemoveBg.addEventListener('click', () => {
-                stopSlideshow();
-                if (currentBgVideoUrl) {
-                    URL.revokeObjectURL(currentBgVideoUrl);
-                    currentBgVideoUrl = null;
-                }
-                bgCustomVideo.pause();
-                bgCustomVideo.src = '';
-                bgCustomVideo.classList.add('hidden');
-                bgVideoControls.classList.add('hidden');
-
-                bgCustomImg.src = '';
-                bgCustomImg.classList.add('hidden');
-                bgCustomWrapper.classList.add('hidden');
-                btnRemoveBg.classList.add('hidden');
-                if (bgUpload) bgUpload.value = '';
+            stopSlideshow();
+            if (currentBgVideoUrl) { URL.revokeObjectURL(currentBgVideoUrl); currentBgVideoUrl = null; }
+            if (file.type.startsWith('video/')) {
+                currentBgVideoUrl = URL.createObjectURL(file);
+                bgCustomImg.src = ''; bgCustomImg.classList.add('hidden');
+                bgCustomVideo.src = currentBgVideoUrl; bgCustomVideo.muted = true; bgCustomVideo.loop = true;
+                bgCustomVideo.classList.remove('hidden'); bgCustomVideo.play().catch(() => {});
+                bgCustomWrapper.classList.remove('hidden'); btnRemoveBg.classList.remove('hidden'); bgVideoControls.classList.remove('hidden');
                 resetBackgroundTransform();
-            });
-        }
+            } else {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    bgCustomVideo.pause(); bgCustomVideo.src = ''; bgCustomVideo.classList.add('hidden'); bgVideoControls.classList.add('hidden');
+                    bgCustomImg.src = ev.target.result; bgCustomImg.classList.remove('hidden');
+                    bgCustomWrapper.classList.remove('hidden'); btnRemoveBg.classList.remove('hidden');
+                    resetBackgroundTransform();
+                };
+                reader.readAsDataURL(file);
+            }
+        });
 
-        if (overlaySlider) {
-            overlaySlider.addEventListener('input', (e) => {
-                const val = e.target.value;
-                overlayVal.textContent = `${val}%`;
-                bgOverlay.style.backgroundColor = `rgba(2, 6, 23, ${val / 100})`;
-            });
-        }
+        btnToggleBgMute.addEventListener('click', () => {
+            bgCustomVideo.muted = !bgCustomVideo.muted;
+            bgMuteIcon.className = bgCustomVideo.muted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high';
+            bgMuteText.textContent = bgCustomVideo.muted ? 'Unmute' : 'Mute';
+        });
 
-        if (bgScaleSlider) {
-            bgScaleSlider.addEventListener('input', (e) => {
-                bgScale = parseInt(e.target.value, 10);
-                updateBackgroundTransform();
-            });
-        }
+        btnRemoveBg.addEventListener('click', () => {
+            stopSlideshow();
+            if (currentBgVideoUrl) { URL.revokeObjectURL(currentBgVideoUrl); currentBgVideoUrl = null; }
+            bgCustomVideo.pause(); bgCustomVideo.src = ''; bgCustomVideo.classList.add('hidden'); bgVideoControls.classList.add('hidden');
+            bgCustomImg.src = ''; bgCustomImg.classList.add('hidden'); bgCustomWrapper.classList.add('hidden'); btnRemoveBg.classList.add('hidden');
+            bgUpload.value = ''; resetBackgroundTransform();
+        });
 
-        if (bgPosXSlider) {
-            bgPosXSlider.addEventListener('input', (e) => {
-                bgPosX = parseInt(e.target.value, 10);
-                updateBackgroundTransform();
-            });
-        }
+        overlaySlider.addEventListener('input', (e) => {
+            overlayVal.textContent = `${e.target.value}%`;
+            bgOverlay.style.backgroundColor = `rgba(2, 6, 23, ${e.target.value / 100})`;
+        });
+        bgScaleSlider.addEventListener('input', (e) => { bgScale = parseInt(e.target.value, 10); updateBackgroundTransform(); });
+        bgPosXSlider.addEventListener('input', (e) => { bgPosX = parseInt(e.target.value, 10); updateBackgroundTransform(); });
+        bgPosYSlider.addEventListener('input', (e) => { bgPosY = parseInt(e.target.value, 10); updateBackgroundTransform(); });
+        btnResetBgTransform.addEventListener('click', resetBackgroundTransform);
 
-        if (bgPosYSlider) {
-            bgPosYSlider.addEventListener('input', (e) => {
-                bgPosY = parseInt(e.target.value, 10);
-                updateBackgroundTransform();
-            });
-        }
-
-        if (btnResetBgTransform) {
-            btnResetBgTransform.addEventListener('click', resetBackgroundTransform);
-        }
-
-        /**
-         * ============================================================================
-         * 6. INTERACTIVE BUTTONS & WINDOW INITIALIZATION
-         * ============================================================================
-         */
+        // 6. INTERACTIVE BUTTONS & INIT
         const btnSimulate = document.getElementById('btn-simulate');
         const simulateText = document.getElementById('simulate-text');
         const btnToggleFx = document.getElementById('btn-toggle-fx');
@@ -1589,68 +1295,35 @@
         const btnFirework = document.getElementById('btn-firework');
         const btnConfetti = document.getElementById('btn-confetti');
 
-        if (btnSimulate) {
-            btnSimulate.addEventListener('click', () => {
-                if (!isSimulationMode) {
-                    isSimulationMode = true;
-                    simulateText.textContent = 'Return to Live Countdown';
-                    startNewYearCelebration();
-                } else {
-                    simulateText.textContent = 'Simulate New Year 2027';
-                    stopSimulationCelebration();
-                }
-            });
-        }
+        btnSimulate.addEventListener('click', () => {
+            if (!isSimulationMode) { isSimulationMode = true; simulateText.textContent = 'Return to Live Countdown'; startNewYearCelebration(); }
+            else { simulateText.textContent = 'Simulate New Year 2027'; stopSimulationCelebration(); }
+        });
 
-        if (btnToggleFx) {
-            btnToggleFx.addEventListener('click', () => {
-                isContinuousFxEnabled = !isContinuousFxEnabled;
-                toggleFxText.textContent = isContinuousFxEnabled
-                    ? 'Continuous Fireworks & Confetti: ON'
-                    : 'Continuous Fireworks & Confetti: OFF';
-            });
-        }
+        btnToggleFx.addEventListener('click', () => {
+            isContinuousFxEnabled = !isContinuousFxEnabled;
+            toggleFxText.textContent = isContinuousFxEnabled ? 'Continuous Fireworks & Confetti: ON' : 'Continuous Fireworks & Confetti: OFF';
+        });
 
-        if (btnFirework) {
-            btnFirework.addEventListener('click', () => {
-                for (let i = 0; i < 4; i++) {
-                    setTimeout(() => launchRandomFirework(true), i * 180);
-                }
-            });
-        }
+        btnFirework.addEventListener('click', () => { for (let i = 0; i < 4; i++) setTimeout(() => launchRandomFirework(true), i * 180); });
+        btnConfetti.addEventListener('click', () => { triggerBlueConfetti(1.2); spawnConfettiBurst(cw * 0.5, ch * 0.35, 60); });
 
-        if (btnConfetti) {
-            btnConfetti.addEventListener('click', () => {
-                triggerBlueConfetti(1.2);
-                spawnConfettiBurst(cw * 0.5, ch * 0.35, 60);
-            });
-        }
-
-        // Interactive click/tap anywhere on the screen to launch fireworks & confetti
         document.addEventListener('click', (e) => {
-            if (e.target.closest('#settings-modal') || e.target.closest('header') || e.target.closest('button') || e.target.closest('label')) {
-                return;
-            }
-            const x = e.clientX || cw * 0.5;
-            const y = e.clientY || ch * 0.4;
+            if (e.target.closest('#settings-modal') || e.target.closest('header') || e.target.closest('button') || e.target.closest('label')) return;
+            const x = e.clientX || cw * 0.5, y = e.clientY || ch * 0.4;
             const hue = fireworkHues[Math.floor(Math.random() * fireworkHues.length)];
             fireworks.push(new Firework(cw * 0.5, ch, x, y, true));
             createParticles(x, y, hue, true);
             spawnConfettiBurst(x, y, 25);
         });
 
-        // Keyboard shortcuts: 'F' for Fireworks, 'C' for Confetti
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'f' || e.key === 'F') {
-                launchRandomFirework(true);
-            } else if (e.key === 'c' || e.key === 'C') {
-                triggerBlueConfetti(1.1);
-                spawnConfettiBurst(cw * 0.5, ch * 0.4, 45);
-            }
+            if (e.key === 'f' || e.key === 'F') launchRandomFirework(true);
+            else if (e.key === 'c' || e.key === 'C') { triggerBlueConfetti(1.1); spawnConfettiBurst(cw * 0.5, ch * 0.4, 45); }
         });
 
-        // Start live countdown, confetti, fireworks, and animation loop on window load
         window.onload = function() {
+            loadLogoPrefs();
             resizeCanvas();
             initContinuousConfetti();
             updateCountdown();
